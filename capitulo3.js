@@ -99,19 +99,19 @@ window.CAP3 = {
  },
  "cap2fim": {
   "garganta": {
-   "pt": "Deito de lado. A garganta ainda dói de tudo o que eu não disse. Quando o sino bate longe, meus olhos já estão fechando.",
+   "pt": "Deito de lado. A garganta ainda dói de tudo o que eu não disse.",
    "en": "I lie on my side. My throat still aches from everything I didn’t say. When the bell rings far away, my eyes are already closing."
   },
   "agitado": {
-   "pt": "O lençol ainda está torto de tanto eu virar. Quando o sino bate longe, meus olhos já estão fechando.",
+   "pt": "O lençol ainda está torto de tanto eu virar.",
    "en": "The sheet is still twisted from all my turning. When the bell rings far away, my eyes are already closing."
   },
   "leve": {
-   "pt": "A poeira do laranjal ainda está nos meus pés. Durmo antes de o sino bater.",
+   "pt": "A poeira do laranjal ainda está nos meus pés.",
    "en": "The orangery dust is still on my feet. I’m asleep before the bell."
   },
   "meio": {
-   "pt": "O teto está escuro. Os olhos fecham sozinhos.",
+   "pt": "O teto do quarto está escuro.",
    "en": "The ceiling is dark. My eyes close on their own."
   }
  },

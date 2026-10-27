@@ -53,3 +53,6 @@
 ### Regravações feitas (23/10)
 - `narration/line3.mp3` (quarto): nova gravação completa, 13,01 s (“…wax dripping down the candlestick beside her. Not just any child.”).
 - `voz/cav-pensa.mp3`: o fim “only incomplete, like a name I ought to know” emendado na faixa original, 18,63 s (texto PT/EN atualizado).
+
+## v7 · 26/10
+- Ponte do Cap. II (cap2fim): saíram os finais copiados da c08 (“Quando o sino bate longe…”, “Durmo antes de o sino bater”). Item 9 da `claude/REVISAO_CAP2_CAP3_v3_PROMPT_v5.md`.
