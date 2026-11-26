@@ -56,3 +56,13 @@
 
 ## v7 · 26/10
 - Ponte do Cap. II (cap2fim): saíram os finais copiados da c08 (“Quando o sino bate longe…”, “Durmo antes de o sino bater”). Item 9 da `claude/REVISAO_CAP2_CAP3_v3_PROMPT_v5.md`.
+
+## v8 · 26/11 · auditoria de interação e HUD (`claude/CAP3_AUDITORIA_INTERACAO_E_HUD.md`)
+- **Lacunas vivas:** "ontem/amanhã" (abertura) e "pai" (no pensamento dele) se apagam logo depois de a voz passar por elas. O "pai" da menina continua nítido.
+- **A cor é a missão:** fora do quarto o fundo fica quase sem cor; no quarto sobe um pouco; em "Isso fica entre nós, Laura" fica inteira; no portão volta a .3 e vai a zero com o rosto.
+- **O coração dela:** a mesma batida do Cap. II, baixa e lenta, começa quando ele puxa a coberta e adormece em "Durma bem, Laura". Ele não tem coração no som.
+- **A porta usa a dobradiça do Cap. II** (`sfx/dobradica.mp3`); o `porta-rangido` fica de reserva.
+- **O aviso da postura** ("Laura vai lembrar disso.") não toca sino próprio; o brilho já toca.
+- **Portão, a volta a pé:** o mesmo gesto de andar do começo. Cada passo, uma frase no compasso da voz; o quarto, o jardim e o pátio com o cão dormindo (`patio-cao-dormindo.jpg`, nova) passam como fantasmas sem cor; as frases já ditas ficam com lacunas. O rosto só começa quando a voz termina.
+- **A neve sobe** quando "Laura." aparece (com movimento reduzido, só para).
+- Texto: travessão narrativo do portão virou dois-pontos (só PT); a ponte do Cap. II em inglês perdeu os finais que a v7 tirou do PT; "legal" virou "bonita" / "coolest" virou "most beautiful" (fala da menina, sem voz).

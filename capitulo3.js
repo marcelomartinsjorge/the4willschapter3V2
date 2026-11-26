@@ -1,6 +1,8 @@
 /* As Quatro Vontades · Capítulo III · O Cavaleiro
-   Roteiro gerado a partir do texto aprovado (PT e EN), sem nenhuma palavra alterada.
-   k: "m" = fala da menina (nítida, sem voz). */
+   Roteiro gerado a partir do texto aprovado (PT e EN).
+   k: "m" = fala da menina (nítida, sem voz).
+   v8: "cor" = saturação do fundo (a missão é a única cor); "some" = palavras que se apagam enquanto ele fala;
+   "coracao" = o coração dela adormece; no portão, "passos" + "fantasmas" + "apagaAtras" = a volta a pé. */
 window.CAP3 = {
  "id": "cap03",
  "ui": {
@@ -100,25 +102,26 @@ window.CAP3 = {
  "cap2fim": {
   "garganta": {
    "pt": "Deito de lado. A garganta ainda dói de tudo o que eu não disse.",
-   "en": "I lie on my side. My throat still aches from everything I didn’t say. When the bell rings far away, my eyes are already closing."
+   "en": "I lie on my side. My throat still aches from everything I didn’t say."
   },
   "agitado": {
    "pt": "O lençol ainda está torto de tanto eu virar.",
-   "en": "The sheet is still twisted from all my turning. When the bell rings far away, my eyes are already closing."
+   "en": "The sheet is still twisted from all my turning."
   },
   "leve": {
    "pt": "A poeira do laranjal ainda está nos meus pés.",
-   "en": "The orangery dust is still on my feet. I’m asleep before the bell."
+   "en": "The orangery dust is still on my feet."
   },
   "meio": {
    "pt": "O teto do quarto está escuro.",
-   "en": "The ceiling is dark. My eyes close on their own."
+   "en": "The ceiling is dark."
   }
  },
  "proximo": "https://marcelomartinsjorge.github.io/the4willschapter4V2/",
  "paginas": [
   {
    "id": "limiar",
+   "cor": 0.4,
    "limiar": true,
    "fundo": {
     "img": "assets/images/quarto-cadeira.jpg",
@@ -132,6 +135,7 @@ window.CAP3 = {
   },
   {
    "id": "caminho",
+   "cor": 0.3,
    "fundo": {
     "video": "assets/video/corredor-caminhada.mp4",
     "img": "assets/images/corredor-noite.jpg"
@@ -151,12 +155,14 @@ window.CAP3 = {
       "src": "assets/audio/narration/line1.mp3",
       "dur": 18.83
      },
+     "some": { "pt": ["ontem", "amanhã"], "en": ["yesterday", "tomorrow"] },
      "passos": true
     }
    ]
   },
   {
    "id": "corredores",
+   "cor": 0.3,
    "fundo": {
     "video": "assets/video/corredores.mp4",
     "img": "assets/images/corredor-noite.jpg"
@@ -184,6 +190,7 @@ window.CAP3 = {
   },
   {
    "id": "patio",
+   "cor": 0.28,
    "fundo": {
     "img": "assets/images/patio-cao.jpg",
     "foco": "60% 50%"
@@ -211,6 +218,7 @@ window.CAP3 = {
   },
   {
    "id": "jardim",
+   "cor": 0.3,
    "fundo": {
     "img": "assets/images/jardim-ronda.jpg",
     "foco": "50% 40%"
@@ -235,6 +243,7 @@ window.CAP3 = {
   },
   {
    "id": "porta",
+   "cor": 0.38,
    "fundo": {
     "video": "assets/video/porta-abrindo.mp4",
     "img": "assets/images/porta-entreaberta.jpg",
@@ -257,6 +266,7 @@ window.CAP3 = {
   },
   {
    "id": "quarto",
+   "cor": 0.55,
    "fundo": {
     "img": "assets/images/menina-janela.jpg",
     "foco": "70% 45%"
@@ -301,6 +311,7 @@ window.CAP3 = {
   },
   {
    "id": "espada",
+   "cor": 0.6,
    "fundo": {
     "img": "assets/images/cavaleiro-sombra.jpg",
     "foco": "55% 45%"
@@ -371,8 +382,8 @@ window.CAP3 = {
     },
     {
      "t": {
-      "pt": "— É a espada mais legal que eu já vi de perto — ela diz, e não há medo nenhum na voz.",
-      "en": "\"That's the coolest sword I've ever seen up close,\" she says, and there's no fear at all in her voice."
+      "pt": "— É a espada mais bonita que eu já vi de perto — ela diz, e não há medo nenhum na voz.",
+      "en": "\"That's the most beautiful sword I've ever seen up close,\" she says, and there's no fear at all in her voice."
      },
      "k": "m"
     },
@@ -407,6 +418,7 @@ window.CAP3 = {
   },
   {
    "id": "segurar",
+   "cor": 0.62,
    "fundo": {
     "img": "assets/images/quarto-vela.jpg",
     "foco": "55% 50%"
@@ -461,6 +473,7 @@ window.CAP3 = {
   },
   {
    "id": "entre-nos",
+   "cor": 0.62,
    "fundo": {
     "img": "assets/images/maos-empunhadura.jpg",
     "foco": "35% 55%"
@@ -492,6 +505,7 @@ window.CAP3 = {
   },
   {
    "id": "postura",
+   "cor": 1,
    "fundo": {
     "video": "assets/video/espada-laura.mp4",
     "img": "assets/images/quarto-vela.jpg"
@@ -515,6 +529,7 @@ window.CAP3 = {
   },
   {
    "id": "dormir",
+   "cor": 1,
    "fundo": {
     "img": "assets/images/quarto-vela.jpg",
     "foco": "55% 50%"
@@ -576,7 +591,8 @@ window.CAP3 = {
      "voz": {
       "src": "assets/audio/voz/cav-pensa.mp3",
       "dur": 18.63
-     }
+     },
+     "some": { "pt": ["pai"], "en": ["father"] }
     },
     {
      "t": {
@@ -586,12 +602,14 @@ window.CAP3 = {
      "voz": {
       "src": "assets/audio/voz/cav-durma.mp3",
       "dur": 3.47
-     }
+     },
+     "coracao": "dorme"
     }
    ]
   },
   {
    "id": "portao",
+   "cor": 0.3,
    "fundo": {
     "video": "assets/video/portao-saida.mp4",
     "img": "assets/images/jardim-ronda.jpg"
@@ -604,13 +622,22 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Ela já dorme antes que eu termine de falar. Refaço o caminho — o jardim, a estátua da mulher com a balança, o pátio onde o cão agora dorme. Ao sair pelo portão, tento reter o rosto da criança, e já não consigo. Fica só uma palavra, um nome que não me lembro de ter aprendido e que, mesmo assim, soube de cor.",
+      "pt": "Ela já dorme antes que eu termine de falar. Refaço o caminho: o jardim, a estátua da mulher com a balança, o pátio onde o cão agora dorme. Ao sair pelo portão, tento reter o rosto da criança, e já não consigo. Fica só uma palavra, um nome que não me lembro de ter aprendido e que, mesmo assim, soube de cor.",
       "en": "She's asleep before I finish speaking. I retrace my path — the garden, the statue of the woman with the scales, the courtyard where the dog now sleeps. Stepping through the gate, I try to hold onto the child's face, and already I can't. Only a word remains, a name I don't remember learning and, even so, knew by heart."
      },
      "voz": {
       "src": "assets/audio/voz/cav-portao.mp3",
       "dur": 31.56
-     }
+     },
+     "passos": true,
+     "esperaVoz": true,
+     "apagaAtras": true,
+     "fantasmas": [
+      [{ "img": "assets/images/menina-dormindo.jpg", "foco": "70% 55%", "em": 0 }],
+      [{ "img": "assets/images/jardim-ronda.jpg", "foco": "50% 40%", "em": 0.05 }, { "img": "assets/images/patio-cao-dormindo.jpg", "foco": "75% 70%", "em": 0.55 }],
+      [],
+      []
+     ]
     },
     {
      "gesto": "rosto",

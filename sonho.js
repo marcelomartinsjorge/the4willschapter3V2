@@ -82,6 +82,13 @@
       if (!this.ctx || !this.on) return; const b = await this.buf(url); if (!b) { fallback && fallback(); return; }
       const c = this.ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(this.fx); s.start();
     },
+    batida(f = .5) { // o coração da Laura: a mesma batida do Cap. II (tum-tum), seca, sem o eco de pedra
+      if (!this.ctx || !this.on) return; const c = this.ctx, t0 = c.currentTime, v = .12 + f * .3;
+      if (!this.seco) { this.seco = c.createGain(); this.seco.connect(this.master); }
+      const tum = (fq, dur, vol, at) => { const t = t0 + at, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = fq; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + dur); o.connect(g); g.connect(this.seco); o.start(t); o.stop(t + dur + .05); };
+      const sopro = (dur, vol, at) => { const t = t0 + at, s = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.ruido; lp.type = 'lowpass'; lp.frequency.value = 90; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + dur); s.connect(lp); lp.connect(g); g.connect(this.seco); s.start(t); s.stop(t + dur + .05); };
+      tum(58, .22, v, 0); sopro(.16, v * .5, 0); tum(52, .2, v * .7, .17); sopro(.14, v * .35, .17);
+    },
     sino() { [220, 553, 880, 1210, 1712].forEach((f, k) => this.tom(f, 6 - k * .8, [.08, .05, .035, .02, .012][k], 'sine', 0)); },
     brilho() { [1318, 1760, 2637].forEach((f, k) => this.tom(f, 2.4, .025, 'sine', k * .09)); },
     passo(k) { const pz = L.passos[k % L.passos.length]; this.trecho('assets/audio/sfx/passo-armadura.mp3', pz[0], pz[1], .75); },
@@ -132,16 +139,16 @@
     },
   };
   const Part = {
-    cv: null, cx: null, modo: 'po', ps: [], lento: 1,
+    cv: null, cx: null, modo: 'po', ps: [], lento: 1, dir: 1, dirAlvo: 1,
     init() { this.cv = $('#part'); this.cx = this.cv.getContext('2d'); this.tam(); addEventListener('resize', () => this.tam()); this.ps = Array.from({ length: 90 }, () => this.nova(true)); },
     tam() { this.cv.width = innerWidth; this.cv.height = innerHeight; },
     nova(qq) { return { x: Math.random(), y: qq ? Math.random() : (this.modo === 'neve' ? -.05 : 1.05), s: Math.random(), f: Math.random() * 6 }; },
     quadro(t) {
       const { cx, cv } = this, W = cv.width, H = cv.height; cx.clearRect(0, 0, W, H);
-      const neve = this.modo === 'neve', n = neve ? 90 : 46;
+      const neve = this.modo !== 'po', n = neve ? 90 : 46; this.dir += (this.dirAlvo - this.dir) * .006;
       for (let i = 0; i < n; i++) {
         const p = this.ps[i];
-        if (neve) { p.y += (.00045 + p.s * .0007) * this.lento; p.x += Math.sin(t / 2400 + p.f) * .00025 * this.lento; }
+        if (neve) { p.y += (.00045 + p.s * .0007) * this.lento * this.dir; p.x += Math.sin(t / 2400 + p.f) * .00025 * this.lento; }
         else { p.y -= (.00008 + p.s * .00014) * this.lento; p.x += Math.sin(t / 3000 + p.f) * .00012 * this.lento; }
         if (p.y > 1.05 || p.y < -.05) Object.assign(p, this.nova(false));
         const r = neve ? .8 + p.s * 1.9 : .6 + p.s * 1.4, a = neve ? .25 + p.s * .5 : (.15 + .35 * (Math.sin(t / 900 + p.f) * .5 + .5)) * .8;
@@ -149,6 +156,13 @@
         cx.beginPath(); cx.arc(p.x * W, p.y * H, r, 0, Math.PI * 2); cx.fill();
       }
     },
+  };
+  const Coracao = { // o único coração do capítulo é o dela
+    t: 0, ms: 1150, f: .16, vivo: false,
+    bate() { A.batida(this.f); this.t = setTimeout(() => this.bate(), this.ms); },
+    comeca() { if (this.vivo) return; this.vivo = true; this.ms = 1150; this.f = .16; this.bate(); },
+    dorme() { if (!this.vivo) return; let n = 0; clearTimeout(this.t); const vai = () => { if (!this.vivo) return; if (n++ >= 4) return this.para(); this.ms *= 1.18; this.f *= .72; A.batida(this.f); this.t = setTimeout(vai, this.ms); }; this.t = setTimeout(vai, this.ms); },
+    para() { this.vivo = false; clearTimeout(this.t); },
   };
   const loop = (t) => { Nevoa.quadro(t); Part.quadro(t); requestAnimationFrame(loop); };
 
@@ -170,10 +184,13 @@
     requestAnimationFrame(() => requestAnimationFrame(() => ly.classList.add('on')));
     [...box.children].slice(0, -1).forEach((o) => { o.classList.remove('on'); setTimeout(() => o.remove(), 2200); });
   }
+  const cor = (v) => document.documentElement.style.setProperty('--cor', (+v).toFixed(3));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function atmosfera(p) {
     Nevoa.alvo = p.nevoa != null ? p.nevoa : .5; Part.modo = p.part || 'po';
     document.documentElement.style.setProperty('--gelo', p.gelo != null ? p.gelo : .3);
     document.body.classList.toggle('dourada', p.luz === 'dourada');
+    cor(p.cor != null ? p.cor : .85); Part.dir = Part.dirAlvo = 1;
     const prog = st.i / (P.length - 1); document.documentElement.style.setProperty('--cera', (1 - prog * .82).toFixed(3));
   }
 
@@ -181,21 +198,38 @@
   const T = []; const later = (fn, ms) => { const id = setTimeout(fn, ms); T.push(id); return id; };
   const limpaTimers = () => { T.forEach(clearTimeout); T.length = 0; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function palavras(txt, { atraso = 0, apaga = false, passo = 55 } = {}) {
-    let k = 0;
+  const norm = (s) => s.toLowerCase().replace(/[^\p{L}]/gu, '');
+  function palavras(txt, { atraso = 0, apaga = false, passo = 55, some = null, base = 0, total = txt.length } = {}) {
+    let k = 0, pos = base;
     return txt.split(/(\s+)/).map((tok) => {
-      if (!tok) return ''; if (/^\s+$/.test(tok)) return tok;
+      if (!tok) return ''; const ini = pos; pos += tok.length; if (/^\s+$/.test(tok)) return tok;
       const nome = /Laura/.test(tok); const d = Math.min(atraso + k++ * passo, atraso + 2600);
-      const sumir = apaga && !nome && Math.random() < .3;
-      return `<span class="w${nome ? ' nome' : ''}${sumir ? ' apagada' : ''}" style="--d:${d}ms">${esc(tok)}</span>`;
+      const vai = !!some && some.includes(norm(tok));
+      const sumir = apaga && !nome && (vai || Math.random() < .3);
+      return `<span class="w${nome ? ' nome' : ''}${sumir ? ' apagada' : ''}${vai ? ' vai' : ''}"${vai ? ` data-f="${(ini / total).toFixed(3)}"` : ''} style="--d:${d}ms">${esc(tok)}</span>`;
     }).join('');
   }
+  let TE = []; // os apagamentos têm relógio próprio: tocar no texto não os cancela
+  const limpaEsvai = () => { TE.forEach(clearTimeout); TE = []; };
+  function agendaEsvai(raiz, durMs) { // cada palavra marcada some logo depois de a voz passar por ela
+    raiz.querySelectorAll('.w.vai:not(.esvai)').forEach((w) => TE.push(setTimeout(() => w.classList.add('esvai'), +w.dataset.f * durMs + 700)));
+  }
+  function apagaAtras(frase) { // o caminho se apaga atrás dele
+    [...frase.querySelectorAll('.w:not(.nome):not(.esvai)')].forEach((w, i) => { if (Math.random() < .3) TE.push(setTimeout(() => w.classList.add('esvai'), 400 + i * 90)); });
+  }
+  function fantasma(img, foco) { // o lugar que passou, sem cor, por cima do portão
+    const box = $('#fantasmas'), el = document.createElement('div'); el.className = 'fantasma'; el.style.backgroundImage = `url("${img}")`; el.style.setProperty('--foco', foco || '50% 50%'); box.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
+    TE.push(setTimeout(() => el.classList.remove('on'), 3400)); TE.push(setTimeout(() => el.remove(), 5600));
+  }
   function paragrafo(it, opts = {}) {
-    const txt = tx(it.t), fala = /^[—"“]/.test(txt.trim());
+    const txt = tx(it.t), fala = /^[—"“]/.test(txt.trim()), some = it.some ? it.some[LANG] || it.some.pt : null;
     const p = document.createElement('p'); p.className = `p ${it.k === 'm' ? 'm' : 'c'}${fala ? ' fala' : ''}${opts.ja ? ' ja' : ''}`;
     if (opts.passos) { // a caminhada: uma frase por passo
-      p.innerHTML = txt.split(/(?<=[.!?])\s+/).map((f) => `<span class="frase oculta">${palavras(f, { passo: 45 })}</span>`).join(' ');
-    } else p.innerHTML = palavras(txt, { apaga: opts.apaga, passo: it.k === 'm' ? 30 : 55 });
+      let base = 0;
+      p.innerHTML = txt.split(/(?<=[.!?])\s+/).map((f) => { const b = txt.indexOf(f, base); base = b + f.length; return `<span class="frase oculta">${palavras(f, { passo: 45, some, base: b, total: txt.length })}</span>`; }).join(' ');
+    } else p.innerHTML = palavras(txt, { apaga: opts.apaga, passo: it.k === 'm' ? 30 : 55, some });
+    if (opts.ja && !opts.apaga) p.querySelectorAll('.w.vai').forEach((w) => w.classList.add('esvai'));
     $('#texto .corpo').appendChild(p);
     const tx2 = $('#texto'); tx2.scrollTop = tx2.scrollHeight; atualizaRola();
     return p;
@@ -211,7 +245,7 @@
   let fila = [], gestoLimpa = null, pagPronta = false;
   function pronta(v) { pagPronta = v; $('#prox').classList.toggle('on', v && st.i < P.length - 1); }
   function render(dir = 1) {
-    limpaTimers(); if (gestoLimpa) { gestoLimpa(); gestoLimpa = null; } A.calar(); videoScrub = null;
+    limpaTimers(); limpaEsvai(); Coracao.para(); document.body.classList.remove('sobe'); Part.lento = 1; $('#fantasmas').innerHTML = ''; if (gestoLimpa) { gestoLimpa(); gestoLimpa = null; } A.calar(); videoScrub = null;
     const p = P[st.i]; atmosfera(p); setFundo(p.fundo); A.zona(p.som);
     $('#texto .corpo').innerHTML = ''; $('#gesto').innerHTML = ''; $('#gesto').className = ''; document.body.classList.remove('gesto'); $('#titulo').className = '';
     $('#volt').classList.toggle('on', st.i > 0); pronta(false);
@@ -220,6 +254,7 @@
     const revisita = !!st.lidas[p.id];
     if (revisita) { // reler: o texto volta com lacunas; só "Laura" fica inteira
       (p.itens || []).forEach((it) => { if (it.fundo) setFundo(it.fundo); if (it.t) paragrafo(it, { apaga: dir !== 0, ja: true }); });
+      if (p.nome) cor(1);
       $('#texto').scrollTop = 0; pronta(true); return;
     }
     fila = (p.itens || []).slice(); avanca(p);
@@ -230,10 +265,12 @@
     if (it.fundo) setFundo(it.fundo);
     if (it.gesto) { gestoOn(); gestoLimpa = GESTOS[it.gesto](it, () => { gestoLimpa = null; gestoOff(); st.feitos[it.gesto] = 1; salvar(); later(() => avanca(p), 700); }); return; }
     if (it.passos) { paragrafo(it, { passos: true }); gestoOn(); gestoLimpa = GESTOS.andar(it, () => { gestoLimpa = null; gestoOff(); st.feitos.andar = 1; salvar(); later(() => avanca(p), 900); }); return; }
-    paragrafo(it);
-    if (p.nome && /Laura/.test(tx(it.t))) later(() => A.brilho(), 900);
+    const el = paragrafo(it);
+    if (p.nome && /Laura/.test(tx(it.t))) later(() => { A.brilho(); cor(1); }, 900);
+    if (it.coracao === 'dorme') Coracao.dorme();
     let dur = leitura(it);
     if (it.voz && A.on && A.ctx) { A.falar(it.voz.src); dur = Math.max(dur, it.voz.dur * 1000 + 600); }
+    if (it.some) agendaEsvai(el, it.voz && A.on && A.ctx ? it.voz.dur * 1000 : dur);
     later(() => avanca(p), dur);
   }
   function revelaTudo() { // um toque no texto revela o resto (até o próximo gesto)
@@ -293,16 +330,24 @@
     andar(it, done) { // cada passo condensa uma frase; o primeiro passo dá voz ao Cavaleiro
       const g = $('#gesto'); g.innerHTML = `<button class="g-bt pegada" aria-label="${U('andar')}"><span></span></button>${legenda(U('andar'), U('andarDica'))}`;
       const frases = [...document.querySelectorAll('#texto .frase.oculta')]; let n = 0;
-      const bt = $('.g-bt', g); let ritmo = 0;
+      const bt = $('.g-bt', g); let ritmo = 0, vozT0 = 0;
+      const temVoz = () => it.voz && A.on && A.ctx;
+      const passoMs = () => Math.max(2600, temVoz() ? it.voz.dur * 1000 / frases.length : 3200);
       const passo = () => {
         if (n >= frases.length) return; A.resume(); clearTimeout(ritmo);
-        if (n === 0 && it.voz && A.on) A.falar(it.voz.src);
+        if (n === 0) { if (it.voz && A.on) { A.falar(it.voz.src); vozT0 = performance.now(); } if (it.some) agendaEsvai(frases[0].closest('.p'), temVoz() ? it.voz.dur * 1000 : passoMs() * frases.length); }
+        const idx = n;
         A.passo(n); frases[n].classList.remove('oculta'); st.d.passos = ++n;
+        (it.fantasmas && it.fantasmas[idx] || []).forEach((f) => TE.push(setTimeout(() => fantasma(f.img, f.foco), (f.em || 0) * passoMs())));
+        if (it.apagaAtras && idx > 0) apagaAtras(frases[idx - 1]);
         const pe = document.createElement('i'); pe.className = 'pe'; pe.style.left = `${38 + (n % 2 ? -4 : 4) + Math.random() * 3}%`; pe.style.bottom = `${10 + n * 2.2}%`; $('#pegadas').appendChild(pe); setTimeout(() => pe.remove(), 5000);
-        if (n >= frases.length) { bt.disabled = true; done(); return; }
+        if (n >= frases.length) { // no portão, o rosto só começa quando a voz termina
+          bt.disabled = true;
+          if (it.esperaVoz) { const resto = vozT0 && temVoz() ? vozT0 + it.voz.dur * 1000 - performance.now() : passoMs(); later(done, Math.max(600, resto)); } else done();
+          return;
+        }
         // depois do primeiro passo, os outros vêm sozinhos no compasso da voz (o toque só adianta)
-        const vozMs = it.voz && A.on && A.ctx ? it.voz.dur * 1000 / frases.length : 3200;
-        ritmo = setTimeout(passo, Math.max(2600, vozMs));
+        ritmo = setTimeout(passo, passoMs());
       };
       bt.addEventListener('click', passo);
       const toque = (e) => { if (e.target.closest('#topo, #nav, .g-bt')) return; passo(); };
@@ -330,7 +375,7 @@
       let somou = false;
       return arrastar($('.g-trilho', g), { ritmo: .2, aoMudar: (k, ativo) => {
         if (videoScrub) { const { v, ini, fim } = videoScrub; const t = ini + k * (fim - ini); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; }
-        if (ativo && !somou && k > .5) { somou = true; A.arq('assets/audio/sfx/porta-rangido.mp3', .8, () => A.sopro(2.4, 160, .035, 5)); }
+        if (ativo && !somou && k > .5) { somou = true; A.arq('assets/audio/sfx/dobradica.mp3', .85, () => A.arq('assets/audio/sfx/porta-rangido.mp3', .8, () => A.sopro(2.4, 160, .035, 5))); }
       }, aoFim: () => { done(); if (P[st.i].auto) later(irProxima, 1600); } });
     },
     vidro(it, done) { // a menina fala para o vidro escuro; o dedo desembaça
@@ -370,7 +415,7 @@
     coberta(it, done) { // puxar a coberta até o queixo
       const g = $('#gesto'); g.innerHTML = `<div class="g-trilho vertical"><span class="g-alca"></span></div>${legenda(U('coberta'), U('cobertaDica'))}`;
       const pano = document.createElement('div'); pano.id = 'pano'; document.body.appendChild(pano); let somou = false;
-      return arrastar($('.g-trilho', g), { eixo: 'y', aoMudar: (k, ativo) => { pano.style.setProperty('--k', k); if (ativo && !somou && k > .03) { somou = true; A.arq('assets/audio/sfx/coberta.mp3', .8, () => A.sopro(1.6, 700, .03, .8)); } },
+      return arrastar($('.g-trilho', g), { eixo: 'y', aoMudar: (k, ativo) => { pano.style.setProperty('--k', k); if (ativo && k > .03) Coracao.comeca(); if (ativo && !somou && k > .03) { somou = true; A.arq('assets/audio/sfx/coberta.mp3', .8, () => A.sopro(1.6, 700, .03, .8)); } },
         aoFim: () => { pano.classList.add('some'); setTimeout(() => pano.remove(), 2200); done(); } });
     },
     rosto(it, done) { return Rosto(it, done); },
@@ -413,7 +458,7 @@
         setTimeout(() => { img.classList.add('troca'); }, 900);
         setTimeout(() => { mao.className = 'po-mao'; k++; monta(); img.classList.remove('troca'); ocupado = false; }, 1600);
       } else { // o ombro: a mão fica pousada, a menina firme, e a cena se desfaz devagar
-        setTimeout(() => { A.brilho(); if ((st.d.correcoes || 0) >= 3) aviso(U('lembrar')); }, 1100);
+        setTimeout(() => { A.brilho(); if ((st.d.correcoes || 0) >= 3) aviso(U('lembrar'), true); }, 1100);
         setTimeout(() => { ov.classList.add('sai'); }, 3200);
         setTimeout(() => { ov.className = ''; ov.innerHTML = ''; registrar('espada', st.d.tocouEspada ? 'tocou' : 'respeitou'); done(); }, 4500);
       }
@@ -423,10 +468,10 @@
   }
 
   // aviso de consequência (o mesmo do Cap. II): uma escolha que volta mais adiante
-  function aviso(t) {
+  function aviso(t, mudo) {
     let box = $('#avisos'); if (!box) { box = document.createElement('div'); box.id = 'avisos'; document.body.appendChild(box); }
     const el = document.createElement('div'); el.className = 'aviso'; el.innerHTML = `<span class="cq-ico" aria-hidden="true"></span><span>${esc(t)}</span>`;
-    box.appendChild(el); if (A.ctx && A.on) { A.tom(392, 1.2, .03, 'sine', 0); A.tom(587, 1.4, .02, 'sine', .12); }
+    box.appendChild(el); if (!mudo && A.ctx && A.on) { A.tom(392, 1.2, .03, 'sine', 0); A.tom(587, 1.4, .02, 'sine', .12); }
     setTimeout(() => el.classList.add('out'), 4600); setTimeout(() => el.remove(), 5400);
   }
 
@@ -434,18 +479,21 @@
   function Rosto(it, done) {
     const ov = $('#ov'); ov.className = 'on rosto';
     ov.innerHTML = `<div class="ro-rosto" style="background-image:url('assets/images/rosto-menina.jpg')"></div><div class="ro-dica">${legenda(U('rosto'), U('rostoDica'))}</div><p class="ro-nome"></p>`;
+    const cor0 = P[st.i].cor != null ? P[st.i].cor : .85;
     const face = $('.ro-rosto', ov); let k = 0, segura = false, t = performance.now(), held = 0, raf = 0, fim = false;
     Nevoa.alvo = .85;
     const anda = (agora) => {
       const dt = (agora - t) / 1000; t = agora; if (segura) held += dt;
-      k = clamp(k + dt / (segura ? 25 : 12), 0, 1);
+      k = clamp(k + dt / (segura ? 25 : 12), 0, 1); cor(cor0 * (1 - k));
       face.style.opacity = (1 - Math.pow(k, 1.8)).toFixed(3); face.style.filter = `blur(${(k * 16).toFixed(1)}px) brightness(${(1 - k * .25).toFixed(3)})`; face.style.transform = `scale(${(1 + k * .1).toFixed(3)})`;
       ov.classList.toggle('segurando', segura); // o rosto fica visível por mais tempo e some de vez no fim
       if (k >= 1 && !fim) { fim = true; st.d.rosto = Math.round(held * 10) / 10; termina(); return; }
       raf = requestAnimationFrame(anda);
     };
     const termina = () => {
-      $('.ro-dica', ov).classList.add('some'); A.arq('assets/audio/sfx/sino-longe.mp3', .85, () => A.sino());
+      $('.ro-dica', ov).classList.add('some'); $('#fantasmas').innerHTML = '';
+      if (RM) Part.lento = 0; else { Part.modo = 'sobe'; Part.dirAlvo = -.7; document.body.classList.add('sobe'); } Nevoa.alvo = 1; // ele sobe
+      A.arq('assets/audio/sfx/sino-longe.mp3', .85, () => A.sino());
       const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => n.classList.add('on'), 600);
       setTimeout(() => { done(); fimCapitulo(); }, 4200);
     };

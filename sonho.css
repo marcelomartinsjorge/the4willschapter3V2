@@ -203,3 +203,20 @@ body.gesto #texto { top: 34vh; bottom: calc(5vh + 46px + var(--gh, 120px) + 10px
 .cq-ico::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--ouro); }
 @keyframes cqPulso { 0% { box-shadow: 0 0 0 0 rgba(232,196,122,.6); } 100% { box-shadow: 0 0 0 14px rgba(232,196,122,0); } }
 .fim-marca { display: flex; align-items: center; justify-content: center; gap: 10px; font-style: italic; font-size: 17px; color: rgba(228,235,244,.85); margin: 6px 0 26px; }
+
+/* ---------- v8 · a tela esquece junto com ele ---------- */
+/* a cor é a missão: quase nenhuma fora do quarto, inteira com o nome, zero no rosto */
+:root { --cor: .85; }
+.camada { filter: saturate(var(--cor)) brightness(.82); transition: opacity 2s ease, filter 2.8s ease; }
+/* lacuna viva: a palavra se apaga enquanto ele fala (a mesma lacuna da releitura) */
+.w.esvai { color: transparent; text-shadow: 0 0 9px rgba(200,214,236,.35); transition: color 1.4s ease, text-shadow 1.4s ease; user-select: none; }
+/* o caminho de volta: o lugar que passou, sem cor, por cima do portão */
+#fantasmas { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.fantasma { position: absolute; inset: -3%; background-size: cover; background-position: var(--foco, 50% 50%); opacity: 0; filter: saturate(0) brightness(.7) blur(1px); transition: opacity 1.8s ease; }
+.fantasma.on { opacity: .5; }
+@media (prefers-reduced-motion: reduce) {
+  .w.esvai { transition: none; }
+  .camada { transition: opacity .6s ease; }
+}
+/* a neve sobe por cima do rosto e da tela final */
+body.sobe #part { z-index: 9; }
