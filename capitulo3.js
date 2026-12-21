@@ -20,6 +20,10 @@ window.CAP3 = {
    "som": "Som",
    "andar": "Andar",
    "andarDica": "Toque para dar o primeiro passo",
+   "andarDicaPC": "Clique para dar o primeiro passo",
+   "voltaTit": "Voltar",
+   "voltaDica": "Toque para refazer o caminho",
+   "voltaDicaPC": "Clique para refazer o caminho",
    "lembrar": "Laura vai lembrar disso.",
    "marca": "A mão no ombro. Laura vai lembrar disso.",
    "corrDica": "Dois corredores",
@@ -31,14 +35,15 @@ window.CAP3 = {
    "portaDica": "Arraste devagar",
    "vidro": "O vidro embaçado",
    "vidroDica": "Passe o dedo no vidro",
+   "vidroDicaPC": "Passe o cursor no vidro",
    "espada": "Desembainhar",
    "espadaDica": "Arraste devagar: quanto mais devagar, mais luz",
    "postura": "Corrigir a postura",
    "posturaDica": "Mão no ombro, nunca na arma",
-   "maoEsq": "a mão esquerda",
-   "maoDir": "a mão direita",
-   "pes": "os pés",
-   "ombro": "o ombro",
+   "maoEsq": "tirar a mão esquerda do pomo",
+   "maoDir": "soltar a mão direita",
+   "pes": "firmar os pés",
+   "ombro": "a mão no ombro",
    "coberta": "Puxar a coberta",
    "cobertaDica": "Arraste para cima",
    "rosto": "Guardar o rosto",
@@ -66,6 +71,10 @@ window.CAP3 = {
    "som": "Sound",
    "andar": "Walk",
    "andarDica": "Tap to take the first step",
+   "andarDicaPC": "Click to take the first step",
+   "voltaTit": "Go back",
+   "voltaDica": "Tap to retrace your steps",
+   "voltaDicaPC": "Click to retrace your steps",
    "lembrar": "Laura will remember that.",
    "marca": "A hand on her shoulder. Laura will remember that.",
    "corrDica": "Two corridors",
@@ -77,14 +86,15 @@ window.CAP3 = {
    "portaDica": "Drag slowly",
    "vidro": "The misted glass",
    "vidroDica": "Run your finger over the glass",
+   "vidroDicaPC": "Move the cursor over the glass",
    "espada": "Draw the sword",
    "espadaDica": "Drag slowly: the slower, the more light",
    "postura": "Correct her stance",
    "posturaDica": "A hand on her shoulder, never on the weapon",
-   "maoEsq": "her left hand",
-   "maoDir": "her right hand",
-   "pes": "her feet",
-   "ombro": "her shoulder",
+   "maoEsq": "take her left hand off the pommel",
+   "maoDir": "loosen her right hand",
+   "pes": "plant her feet",
+   "ombro": "a hand on her shoulder",
    "coberta": "Pull up the blanket",
    "cobertaDica": "Drag upward",
    "rosto": "Hold on to her face",
@@ -125,7 +135,7 @@ window.CAP3 = {
    "limiar": true,
    "fundo": {
     "img": "assets/images/quarto-cadeira.jpg",
-    "foco": "40% 55%"
+    "foco": "40% 55%", "focoR": "85% 55%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.55,
@@ -193,7 +203,7 @@ window.CAP3 = {
    "cor": 0.28,
    "fundo": {
     "img": "assets/images/patio-cao.jpg",
-    "foco": "60% 50%"
+    "foco": "60% 50%", "focoR": "97% 50%"
    },
    "som": "patio-loop",
    "nevoa": 0.45,
@@ -269,7 +279,7 @@ window.CAP3 = {
    "cor": 0.55,
    "fundo": {
     "img": "assets/images/menina-janela.jpg",
-    "foco": "70% 45%"
+    "foco": "70% 45%", "focoR": "83% 45%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.3,
@@ -314,7 +324,7 @@ window.CAP3 = {
    "cor": 0.6,
    "fundo": {
     "img": "assets/images/cavaleiro-sombra.jpg",
-    "foco": "55% 45%"
+    "foco": "55% 45%", "focoR": "59% 45%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.28,
@@ -421,7 +431,7 @@ window.CAP3 = {
    "cor": 0.62,
    "fundo": {
     "img": "assets/images/quarto-vela.jpg",
-    "foco": "55% 50%"
+    "foco": "55% 50%", "focoR": "81% 50%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.28,
@@ -459,7 +469,7 @@ window.CAP3 = {
      },
      "fundo": {
       "img": "assets/images/maos-empunhadura.jpg",
-      "foco": "35% 55%"
+      "foco": "35% 55%", "focoR": "57% 55%"
      }
     },
     {
@@ -476,7 +486,7 @@ window.CAP3 = {
    "cor": 0.62,
    "fundo": {
     "img": "assets/images/maos-empunhadura.jpg",
-    "foco": "35% 55%"
+    "foco": "35% 55%", "focoR": "57% 55%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.22,
@@ -532,7 +542,7 @@ window.CAP3 = {
    "cor": 1,
    "fundo": {
     "img": "assets/images/quarto-vela.jpg",
-    "foco": "55% 50%"
+    "foco": "55% 50%", "focoR": "81% 50%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.3,
@@ -564,17 +574,17 @@ window.CAP3 = {
      }
     },
     {
-     "gesto": "coberta",
+     "t": {
+      "pt": "Ela faz que sim, um bocejo interrompendo o gesto no meio. Levanto-a, leve demais, e a deito.",
+      "en": "She nods, a yawn breaking the motion in half. I lift her, too light, and lay her down."
+     },
      "fundo": {
       "img": "assets/images/menina-dormindo.jpg",
-      "foco": "70% 55%"
+      "foco": "70% 55%", "focoR": "81% 55%"
      }
     },
     {
-     "t": {
-      "pt": "Ela faz que sim, um bocejo interrompendo o gesto no meio. Levanto-a, leve demais, e a deito, puxando a coberta até o queixo.",
-      "en": "She nods, a yawn breaking the motion in half. I lift her, too light, and lay her down, pulling the blanket up to her chin."
-     }
+     "gesto": "coberta"
     },
     {
      "t": {
@@ -630,11 +640,12 @@ window.CAP3 = {
       "dur": 31.56
      },
      "passos": true,
+     "volta": true,
      "esperaVoz": true,
      "apagaAtras": true,
      "fantasmas": [
-      [{ "img": "assets/images/menina-dormindo.jpg", "foco": "70% 55%", "em": 0 }],
-      [{ "img": "assets/images/jardim-ronda.jpg", "foco": "50% 40%", "em": 0.05 }, { "img": "assets/images/patio-cao-dormindo.jpg", "foco": "75% 70%", "em": 0.55 }],
+      [{ "img": "assets/images/menina-dormindo.jpg", "foco": "70% 55%", "focoR": "81% 55%", "em": 0 }],
+      [{ "img": "assets/images/jardim-ronda.jpg", "foco": "50% 40%", "em": 0.05 }, { "img": "assets/images/patio-cao-dormindo.jpg", "foco": "75% 70%", "focoR": "91% 70%", "em": 0.55 }],
       [],
       []
      ]

@@ -66,3 +66,12 @@
 - **Portão, a volta a pé:** o mesmo gesto de andar do começo. Cada passo, uma frase no compasso da voz; o quarto, o jardim e o pátio com o cão dormindo (`patio-cao-dormindo.jpg`, nova) passam como fantasmas sem cor; as frases já ditas ficam com lacunas. O rosto só começa quando a voz termina.
 - **A neve sobe** quando "Laura." aparece (com movimento reduzido, só para).
 - Texto: travessão narrativo do portão virou dois-pontos (só PT); a ponte do Cap. II em inglês perdeu os finais que a v7 tirou do PT; "legal" virou "bonita" / "coolest" virou "most beautiful" (fala da menina, sem voz).
+
+## v9 · 21/12 · clareza e celular (`claude/CAP3_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`)
+- **C1 · postura:** os alvos dizem a ação: "tirar a mão esquerda do pomo", "soltar a mão direita", "firmar os pés", "a mão no ombro" (EN: "take her left hand off the pommel", "loosen her right hand", "plant her feet", "a hand on her shoulder"). No celular estreito, o rótulo fica embaixo do círculo.
+- **C2 · dormir:** "Ela faz que sim… Levanto-a, leve demais, e a deito." vem antes de "Puxar a coberta" (saiu "puxando a coberta até o queixo"). A imagem da menina dormindo entra com essa linha.
+- **C3 · portão:** o gesto da volta é "Voltar · Toque para refazer o caminho" ("Go back · Tap to retrace your steps").
+- **Retrato:** cada imagem tem enquadramento próprio (`focoR`), sem mudar o layout de tela cheia. Aparecem a cadeira, o cão, a menina, o Cavaleiro, as mãos na espada e a menina dormindo.
+- **Paisagem baixa com gesto:** texto à esquerda, gesto à direita (o texto passou de 71 para 270 px de altura).
+- **Aba escondida / celular bloqueado:** som suspenso e relógio do capítulo parado (caminhada, apagamentos, coração); volta de onde parou.
+- Área de toque de 48 px no idioma, som, voltar e próxima; dicas de PC ("Clique…", "Passe o cursor…"); o vídeo de fundo pausa durante a postura; rótulo do botão de som traduzido.

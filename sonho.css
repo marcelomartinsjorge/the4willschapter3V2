@@ -220,3 +220,23 @@ body.gesto #texto { top: 34vh; bottom: calc(5vh + 46px + var(--gh, 120px) + 10px
 }
 /* a neve sobe por cima do rosto e da tela final */
 body.sobe #part { z-index: 9; }
+
+/* ---------- v9 · celular (Prompt Mestre Mobile v3) ---------- */
+/* retrato: cada imagem tem o seu enquadramento, para o assunto aparecer */
+@media (orientation: portrait) {
+  .camada, .fantasma { background-position: var(--focoR, var(--foco, 50% 50%)); }
+  .camada video { object-position: var(--focoR, var(--foco, 50% 50%)); }
+}
+/* paisagem baixa com gesto aberto: o texto à esquerda, o gesto à direita */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.gesto #texto { top: 58px !important; bottom: 62px !important; left: 3vw; right: auto; width: 48vw; max-height: none; margin: 0; }
+  body.gesto #gesto { left: 76vw; width: 42vw; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+}
+/* área de toque de 48 px sem mudar o desenho */
+#lang, #som, #volt, #prox { position: relative; }
+#lang::after, #som::after, #volt::after, #prox::after { content: ''; position: absolute; inset: -7px; }
+.bts { gap: 14px; }
+/* retrato estreito: o rótulo do ponto da postura vai embaixo do círculo, e quebra a linha */
+@media (max-width: 640px) {
+  .po-ponto span { left: 0; top: 32px; transform: translateX(-50%); white-space: normal; width: 44vw; text-align: center; }
+}
