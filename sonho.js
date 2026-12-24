@@ -8,7 +8,7 @@
   const SAVE = 'livro_cap03';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
-  let LANG = localStorage.getItem('livro_lang') || ((navigator.language || '').startsWith('pt') ? 'pt' : 'en');
+  let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') || 'en'; } catch (e) {} // o inglês é a língua principal; o português é opção
   const TOQUE = matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches;
   const U = (k) => (!TOQUE && L.ui[LANG][k + 'PC']) || L.ui[LANG][k];
   const tx = (o) => (typeof o === 'string' ? o : o[LANG] || o.pt);
@@ -172,7 +172,7 @@
   let fundoAtual = null, videoScrub = null;
   function setFundo(f) {
     if (!f) return; const chave = f.video || f.img; if (fundoAtual === chave) return; fundoAtual = chave;
-    const box = $('#fundo'), ly = document.createElement('div'); ly.className = 'camada' + (f.video ? '' : ' respira');
+    const box = $('#fundo'), ly = document.createElement('div'); ly.className = 'camada' + (f.capa ? ' capa-img' : f.video ? '' : ' respira');
     if (f.video) {
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.poster = f.img;
       v.src = h264 ? f.video : f.video.replace(/\.mp4$/, '.webm');
@@ -467,10 +467,10 @@
       if (k < C.passos.length - 1) {
         setTimeout(() => { img.classList.add('troca'); }, 900);
         setTimeout(() => { mao.className = 'po-mao'; k++; monta(); img.classList.remove('troca'); ocupado = false; }, 1600);
-      } else { // o ombro: a mão fica pousada, a menina firme, e a cena se desfaz devagar
-        setTimeout(() => { A.brilho(); if ((st.d.correcoes || 0) >= 3) aviso(U('lembrar'), true); }, 1100);
-        setTimeout(() => { ov.classList.add('sai'); }, 3200);
-        setTimeout(() => { ov.className = ''; ov.innerHTML = ''; videosFundo(true); registrar('espada', st.d.tocouEspada ? 'tocou' : 'respeitou'); done(); }, 4500);
+      } else { // o ombro: a mão pousa, sai quando o aviso diz que sai, a menina fica firme, e a cena se desfaz devagar
+        setTimeout(() => { A.brilho(); mao.className = 'po-mao'; if ((st.d.correcoes || 0) >= 3) aviso(U('lembrar'), true); }, 1500);
+        setTimeout(() => { ov.classList.add('sai'); }, 3900);
+        setTimeout(() => { ov.className = ''; ov.innerHTML = ''; videosFundo(true); registrar('espada', st.d.tocouEspada ? 'tocou' : 'respeitou'); done(); }, 5200);
       }
     });
     monta(); const rs = () => monta(); addEventListener('resize', rs);
@@ -482,7 +482,7 @@
     let box = $('#avisos'); if (!box) { box = document.createElement('div'); box.id = 'avisos'; document.body.appendChild(box); }
     const el = document.createElement('div'); el.className = 'aviso'; el.innerHTML = `<span class="cq-ico" aria-hidden="true"></span><span>${esc(t)}</span>`;
     box.appendChild(el); if (!mudo && A.ctx && A.on) { A.tom(392, 1.2, .03, 'sine', 0); A.tom(587, 1.4, .02, 'sine', .12); }
-    setTimeout(() => el.classList.add('out'), 4600); setTimeout(() => el.remove(), 5400);
+    setTimeout(() => el.classList.add('out'), 6200); setTimeout(() => el.remove(), 7000);
   }
 
   // ---------------------------------------------------------------- o rosto que se apaga
@@ -568,13 +568,19 @@
 
   // ---------------------------------------------------------------- capa, idioma, som, navegação
   function textosFixos() {
-    document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en'; document.title = U('tituloPag');
     $('#capa .c-livro').textContent = U('livro'); $('#capa .c-cap').textContent = U('cap'); $('#capa h1').textContent = U('titulo'); $('#capa .c-sub').textContent = U('sub');
     $('#capa .c-fones').textContent = U('fones'); $('#cvGo').textContent = st.i > 0 ? U('continuar') : U('entrar'); $('#cvNovo').textContent = U('recomecar'); $('#cvNovo').hidden = !(st.i > 0);
     $('#prox').textContent = U('prox') + ' →'; $('#volt').setAttribute('aria-label', U('volt')); $('#som').setAttribute('aria-label', U('som')); $('#lang').textContent = LANG === 'pt' ? 'EN' : 'PT'; $('#cap-tag').textContent = U('cap');
   }
   function trocaLingua() {
-    LANG = LANG === 'pt' ? 'en' : 'pt'; localStorage.setItem('livro_lang', LANG); textosFixos();
+    LANG = LANG === 'pt' ? 'en' : 'pt'; try { localStorage.setItem('livro_lang', LANG); } catch (e) {} textosFixos();
+    // um gesto, um aviso ou a tela final já abertos também mudam de língua
+    const de = L.ui[LANG === 'pt' ? 'en' : 'pt'], para = L.ui[LANG], pares = Object.keys(de).map((k) => [de[k], para[k]]);
+    ['#gesto', '#ov', '#fim', '#avisos'].forEach((q) => { const c = $(q); if (!c) return;
+      const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { const t = n.data.replace(/^← | →$/g, '').trim(), x = t && pares.find((y) => y[0] === t); if (x) n.data = n.data.replace(x[0], () => x[1]); }
+      c.querySelectorAll('[aria-label]').forEach((b) => { const x = pares.find((y) => y[0] === b.getAttribute('aria-label')); if (x) b.setAttribute('aria-label', x[1]); }); });
     if (!$('#capa').classList.contains('fora')) return;
     const p = P[st.i]; if (p.limiar) return render(0);
     limpaTimers(); $('#texto .corpo').innerHTML = '';
@@ -583,7 +589,7 @@
   }
   function entrar(recomeca) {
     if (recomeca) { st = novo(); salvar(); }
-    A.init(); A.resume(); $('#capa').classList.add('fora'); setTimeout(() => ($('#capa').style.display = 'none'), 1000); setTimeout(() => render(1), 1000);
+    A.init(); A.resume(); $('#capa').classList.add('fora'); document.body.classList.remove('na-capa'); setTimeout(() => ($('#capa').style.display = 'none'), 1000); setTimeout(() => render(1), 1000);
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { Rel.pausa(); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend(); }
@@ -596,13 +602,27 @@
     $('#som').onclick = () => { A.init(); A.setOn(!A.on); $('#som').classList.toggle('off', !A.on); if (!A.on) A.calar(); };
     $('#prox').onclick = () => pagPronta && irProxima(); $('#volt').onclick = voltar;
     $('#texto').addEventListener('click', revelaTudo);
+    // avançar: →, Espaço, Enter ou deslizar. Se o texto ainda está surgindo, mostra o resto; se já terminou, vira a página
+    const livre = () => $('#capa').classList.contains('fora') && $('#capa').style.display === 'none' && !['#ov', '#fim', '#gesto'].some((q) => $(q).classList.contains('on'));
+    const avancar = () => { if (pagPronta) irProxima(); else revelaTudo(); };
+    let porTab = false; // quem chega a um botão com Tab aciona o botão com Enter ou Espaço
+    addEventListener('keydown', (e) => { if (e.key === 'Tab') porTab = true; }, true);
+    addEventListener('pointerdown', () => { porTab = false; }, true);
     addEventListener('keydown', (e) => {
-      if (!$('#capa').classList.contains('fora') || $('#ov').classList.contains('on') || $('#fim').classList.contains('on')) return;
-      if ((e.key === 'ArrowRight' || e.key === 'Enter') && pagPronta) irProxima();
-      else if (e.key === 'ArrowLeft') voltar();
-      else if (e.key === 'Enter') revelaTudo();
+      if (!livre() || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (porTab && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('button, a')) return;
+      if (['ArrowRight', 'Enter', ' '].includes(e.key)) { e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); if (!e.repeat) avancar(); }
+      else if (e.key === 'ArrowLeft' && !e.repeat) voltar();
     });
-    setFundo({ img: 'assets/images/hero.webp' }); Nevoa.alvo = .6;
+    // deslizar é um gesto rápido; passar o dedo devagar continua só abrindo a névoa
+    let sx = null, sy = 0, st0 = 0;
+    addEventListener('touchstart', (e) => { if (e.touches.length > 1 || !livre()) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st0 = performance.now(); }, { passive: true });
+    addEventListener('touchend', (e) => {
+      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (performance.now() - st0 > 700 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || !livre()) return;
+      if (dx < 0) avancar(); else voltar();
+    });
+    document.body.classList.add('na-capa'); setFundo({ img: 'assets/images/hero.webp', capa: true }); Nevoa.alvo = .6;
   }
   window.__CAP3 = { get st() { return st; }, render, irProxima, A, ir: (id) => { st.i = P.findIndex((p) => p.id === id); render(1); } }; // para testes
   inicia();

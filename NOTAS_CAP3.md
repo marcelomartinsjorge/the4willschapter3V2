@@ -1,5 +1,16 @@
 # Capítulo 3 (O Cavaleiro) · Notas
 
+## Versão 10 (capa padrão, inglês e navegação)
+
+- **Capa centralizada:** em pé, o Cavaleiro fica no meio da tela e o título embaixo, sem cobrir o elmo. Deitado e no computador, ele fica à esquerda e o texto à direita. A capa também ficou menos escura.
+- **Frase da capa** igual à dos outros capítulos; no toque ela não cita teclas.
+- **Inglês é a língua principal**, seja qual for a língua do navegador. Título da página e descrição de compartilhamento também. O botão PT já funciona na capa.
+- **Avançar:** deslizar, seta para a direita, Espaço e Enter. Se o texto ainda está surgindo, o primeiro toque mostra o resto; o seguinte vira a página. Deslizar não pula os gestos.
+- **Deslizar para trás** volta uma página do livro, e não a página anterior do navegador.
+- **Trocar de língua com um gesto aberto** troca também o texto do gesto.
+- **Texto (oito trocas aprovadas; nenhum inglês dublado mudou):** Laura promete guardar o segredo; o aviso da postura e a tela final deixam de dizer "Laura vai lembrar disso."; o minijogo da postura diz "de novo" e "mais"; o Cavaleiro embainha a espada antes de levantar Laura; três ajustes só no português (jardim, abertura, "cintura"); sai "não há medo nenhum na voz".
+
+
 ## Versão 4 (plano de profissionalização)
 
 - **Sem título fantasma:** a capa termina de sair antes de a primeira cena começar; o título do limiar ficou nítido, com um véu escuro atrás.

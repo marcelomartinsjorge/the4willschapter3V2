@@ -240,3 +240,28 @@ body.sobe #part { z-index: 9; }
 @media (max-width: 640px) {
   .po-ponto span { left: 0; top: 32px; transform: translateX(-50%); white-space: normal; width: 44vw; text-align: center; }
 }
+
+/* ---------- v10 · capa (padrão de todos os capítulos) ---------- */
+#cvNovo[hidden] { display: none; }
+body.na-capa #topo { z-index: 11; } /* idioma e som funcionam já na capa */
+body.na-capa #vela, body.na-capa #cap-tag { visibility: hidden; }
+.capa-img { inset: 0; filter: saturate(.9) brightness(1.05); background-size: cover; background-position: 50% 8% !important; }
+.c-in { width: min(560px, 86vw); }
+.c-fones { max-width: 44ch; margin: 24px auto 0; line-height: 1.45; font-size: 16px; color: rgba(214,224,240,.78); text-shadow: 0 1px 8px #000; }
+/* deitado e no computador: o Cavaleiro à esquerda, o texto à direita */
+@media (orientation: landscape) {
+  #capa { justify-content: flex-end; padding-right: clamp(20px, 7vw, 150px); background: linear-gradient(90deg, rgba(3,5,10,0) 34%, rgba(3,5,10,.72) 64%, rgba(3,5,10,.86) 100%); }
+  .c-in { width: min(560px, 46vw); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .c-cap { margin: 8px 0 2px; } #capa h1 { font-size: 44px; } .c-sub { font-size: 18px; margin: 4px 0 14px; }
+  #cvGo { padding: 10px 26px; font-size: 17px; } #cvNovo { margin-top: 8px; } .c-fones { margin-top: 12px; font-size: 14px; }
+}
+/* em pé: o Cavaleiro (35% da largura da imagem) no centro da tela, o texto embaixo, longe do elmo */
+@media (orientation: portrait) {
+  .capa-img { background-size: auto 100vh; background-position: max(calc(50vw - .352 * 177.6vh), calc(100vw - 177.6vh)) 0 !important; }
+  #capa { align-items: flex-end; padding-bottom: max(5vh, env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(3,5,10,0) 30%, rgba(3,5,10,.72) 58%, rgba(3,5,10,.95) 100%); }
+  #capa .c-livro { font-size: 11px; } .c-cap { margin: 14px 0 6px; } .c-sub { margin: 8px 0 24px; }
+}
+/* deslizar para trás volta uma página do livro, não a página anterior do navegador */
+html, body { overscroll-behavior: none; }

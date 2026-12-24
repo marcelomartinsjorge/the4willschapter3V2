@@ -14,7 +14,9 @@ window.CAP3 = {
    "entrar": "Entrar na névoa",
    "continuar": "Continuar",
    "recomecar": "Começar de novo",
-   "fones": "Melhor com fones de ouvido.",
+   "fones": "Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela.",
+   "fonesPC": "Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela ou com as teclas →, Espaço ou Enter.",
+   "tituloPag": "O Cavaleiro · As Quatro Vontades",
    "prox": "Próxima",
    "volt": "Voltar",
    "som": "Som",
@@ -24,8 +26,8 @@ window.CAP3 = {
    "voltaTit": "Voltar",
    "voltaDica": "Toque para refazer o caminho",
    "voltaDicaPC": "Clique para refazer o caminho",
-   "lembrar": "Laura vai lembrar disso.",
-   "marca": "A mão no ombro. Laura vai lembrar disso.",
+   "lembrar": "Tiro a mão, e o ombro dela fica no lugar certo.",
+   "marca": "O ombro dela ficou no lugar certo.",
    "corrDica": "Dois corredores",
    "esq": "À esquerda",
    "dir": "À direita",
@@ -40,8 +42,8 @@ window.CAP3 = {
    "espadaDica": "Arraste devagar: quanto mais devagar, mais luz",
    "postura": "Corrigir a postura",
    "posturaDica": "Mão no ombro, nunca na arma",
-   "maoEsq": "tirar a mão esquerda do pomo",
-   "maoDir": "soltar a mão direita",
+   "maoEsq": "tirar de novo a mão esquerda do pomo",
+   "maoDir": "soltar mais a mão direita",
    "pes": "firmar os pés",
    "ombro": "a mão no ombro",
    "coberta": "Puxar a coberta",
@@ -65,7 +67,9 @@ window.CAP3 = {
    "entrar": "Enter the mist",
    "continuar": "Continue",
    "recomecar": "Start over",
-   "fones": "Best with headphones.",
+   "fones": "Wear headphones for a better experience. Read closely, at your own pace. Swipe to move on.",
+   "fonesPC": "Wear headphones for a better experience. Read closely, at your own pace. Move on by swiping, or with the →, Space or Enter keys.",
+   "tituloPag": "The Knight · The Four Wills",
    "prox": "Next",
    "volt": "Back",
    "som": "Sound",
@@ -75,8 +79,8 @@ window.CAP3 = {
    "voltaTit": "Go back",
    "voltaDica": "Tap to retrace your steps",
    "voltaDicaPC": "Click to retrace your steps",
-   "lembrar": "Laura will remember that.",
-   "marca": "A hand on her shoulder. Laura will remember that.",
+   "lembrar": "I take my hand away, and her shoulder stays where it should.",
+   "marca": "Her shoulder stayed where it should.",
    "corrDica": "Two corridors",
    "esq": "Left",
    "dir": "Right",
@@ -91,8 +95,8 @@ window.CAP3 = {
    "espadaDica": "Drag slowly: the slower, the more light",
    "postura": "Correct her stance",
    "posturaDica": "A hand on her shoulder, never on the weapon",
-   "maoEsq": "take her left hand off the pommel",
-   "maoDir": "loosen her right hand",
+   "maoEsq": "take her left hand off the pommel again",
+   "maoDir": "loosen her right hand a little more",
    "pes": "plant her feet",
    "ombro": "a hand on her shoulder",
    "coberta": "Pull up the blanket",
@@ -158,7 +162,7 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Caminho pela madrugada gelada da Capital Branca. Não consigo lembrar de ontem, nem me interesso pelo amanhã. Meu dever é claro como as muralhas de Redom: encontrar a pequena garota. Nada mais importa até que isso esteja feito.",
+      "pt": "Caminho pela madrugada gelada da Capital Branca. Não consigo lembrar de ontem, nem me interesso pelo amanhã. Meu dever é claro como as muralhas de Redom: encontrar a menina. Nada mais importa até que isso esteja feito.",
       "en": "I walk through the cold pre-dawn of the White Capital. I can't remember yesterday, and tomorrow doesn't concern me. My duty is as plain as Redom's walls: find the small girl. Nothing else matters until it's done."
      },
      "voz": {
@@ -241,7 +245,7 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Atravesso um jardim, contornando uma estátua alta de mulher com uma balança nas mãos. De novo a sensação de já ter passado por ali: não lembrança, algo mais raso, mas familiar. No fim do corredor, uma porta entreaberta deixa escapar um fio de luz de vela.",
+      "pt": "Atravesso um jardim, contornando uma estátua alta de mulher com uma balança nas mãos. De novo a sensação de já ter passado por ali: não lembrança, algo mais raso, mas familiar. Depois do jardim, no fim de um corredor, uma porta entreaberta deixa escapar um fio de luz de vela.",
       "en": "I cross a garden, skirting a tall statue of a woman holding a set of scales. Again that sense of having walked this way before — not memory, something thinner, but familiar all the same. At the end of the hall, a door stands ajar, a thread of candlelight slipping through."
      },
      "voz": {
@@ -344,7 +348,7 @@ window.CAP3 = {
     },
     {
      "t": {
-      "pt": "Minha voz sai firme, do jeito que sai sempre, mesmo falando com uma criança que mal me alcança a cintura. Ela se vira depressa, mas não grita. Os olhos, vermelhos de chorar, vão direto para a espada na minha cintura e ficam ali.",
+      "pt": "Minha voz sai firme, do jeito que sai sempre, mesmo falando com uma criança que mal me alcança a cintura. Ela se vira depressa, mas não grita. Os olhos, vermelhos de chorar, vão direto para a espada e ficam ali.",
       "en": "My voice comes out steady, the way it always does, even speaking to a child who barely reaches my waist. She turns quickly, but doesn't cry out. Her eyes, red from crying, go straight to the sword at my hip and stay there."
      },
      "voz": {
@@ -392,8 +396,8 @@ window.CAP3 = {
     },
     {
      "t": {
-      "pt": "— É a espada mais bonita que eu já vi de perto — ela diz, e não há medo nenhum na voz.",
-      "en": "\"That's the most beautiful sword I've ever seen up close,\" she says, and there's no fear at all in her voice."
+      "pt": "— É a espada mais bonita que eu já vi de perto — ela diz.",
+      "en": "\"That's the most beautiful sword I've ever seen up close,\" she says."
      },
      "k": "m"
     },
@@ -510,6 +514,13 @@ window.CAP3 = {
       "pt": "O nome sai antes de eu decidir dizê-lo, familiar demais para alguém que nunca vi.",
       "en": "The name leaves me before I decide to say it, too familiar for someone I've never met."
      }
+    },
+    {
+     "t": {
+      "pt": "— Não conto para ninguém — ela diz, sem tirar os olhos da lâmina.",
+      "en": "\"I won't tell anyone,\" she says, her eyes still on the blade."
+     },
+     "k": "m"
     }
    ]
   },
@@ -552,8 +563,8 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Depois de um tempo, o braço dela vence o entusiasmo, e ela me devolve a espada com as duas mãos, com cuidado.",
-      "en": "After a while, her arm gives out before her excitement does, and she hands the sword back to me with both hands, carefully."
+      "pt": "Depois de um tempo, o braço dela vence o entusiasmo, e ela me devolve a espada com as duas mãos, com cuidado. Embainho a espada.",
+      "en": "After a while, her arm gives out before her excitement does, and she hands the sword back to me with both hands, carefully. I sheathe it."
      }
     },
     {
