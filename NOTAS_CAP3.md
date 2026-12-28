@@ -1,5 +1,18 @@
 # Capítulo 3 (O Cavaleiro) · Notas
 
+## Versão 11 (os dois jogos novos)
+
+- **A mão no ombro** (`jogos3.js`), no lugar dos quatro toques da postura. A espada só se mexe pelo ombro da menina: com a mão a lâmina firma, sem a mão ela aprende e a lâmina pega luz. A última parte é sem a mão. Não há derrota.
+- **Guardar o rosto** (`jogos3.js`), no lugar de segurar. O dedo sempre traz o rosto de volta, cada vez menos nítido.
+- **Reserva:** se as imagens novas não carregarem, entram os jogos antigos.
+- **Imagem nova da Laura** (`postura/laura-corpo.webp` e `laura-braco.webp`), com a camisola clara e uma mão só no cabo.
+- **Vídeo da manopla na espada** passou da página da postura para a anterior, onde ele põe a espada nas mãos dela.
+- **Vídeos dos corredores e da porta** reenquadrados para tirar a estrela do gerador.
+- **Porta e coberta:** a velocidade de arrastar não depende mais da tela do aparelho.
+- **Texto:** sai "Ela obedece a cada ajuste sem perguntar o porquê."; só no português, "por aqui" no jardim e "e que soube de cor" no portão. Nenhum inglês dublado mudou.
+- **Estado gravado:** `correcoes` (sempre 4 ao terminar), `tocouEspada` e `rosto` continuam; entraram `quedas` e `rostoParte`.
+
+
 ## Versão 10 (capa padrão, inglês e navegação)
 
 - **Capa centralizada:** em pé, o Cavaleiro fica no meio da tela e o título embaixo, sem cobrir o elmo. Deitado e no computador, ele fica à esquerda e o texto à direita. A capa também ficou menos escura.

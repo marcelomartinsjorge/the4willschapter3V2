@@ -265,3 +265,14 @@ body.na-capa #vela, body.na-capa #cap-tag { visibility: hidden; }
 }
 /* deslizar para trás volta uma página do livro, não a página anterior do navegador */
 html, body { overscroll-behavior: none; }
+
+/* ---------- v11 · os dois jogos (jogos3.js) ---------- */
+#ov.jogo { background: #04060c; touch-action: none; }
+.j3-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.j3-dica { position: absolute; left: 0; right: 0; top: calc(max(74px, 11vh) + env(safe-area-inset-top, 0px)); margin: 0; padding: 0 24px; text-align: center; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; color: #fff6e6; text-shadow: 0 0 12px #000, 0 1px 3px #000; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.j3-dica.on { opacity: 1; }
+.j3-dica.baixo { top: auto; bottom: calc(8vh + env(safe-area-inset-bottom, 0px)); }
+#ov.jogo .ro-nome { pointer-events: none; }
+body.em-jogo #topo { z-index: 7; } /* idioma e som continuam à mão durante o jogo */
+@media (orientation: landscape) and (max-height: 500px) { .j3-dica { top: 64px; right: 54%; font-size: 19px; } .j3-dica.baixo { right: 0; bottom: 14px; } }
+body.em-jogo #vela { opacity: 0 !important; }

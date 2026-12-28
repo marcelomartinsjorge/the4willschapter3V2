@@ -253,6 +253,7 @@
   let fila = [], gestoLimpa = null, pagPronta = false;
   function pronta(v) { pagPronta = v; $('#prox').classList.toggle('on', v && st.i < P.length - 1); }
   function render(dir = 1) {
+    if (window.JOGOS3) { const q = P[st.i].id; if (['segurar', 'entre-nos'].includes(q)) JOGOS3.carregaPostura().catch(() => {}); if (q === 'dormir') JOGOS3.carregaRosto().catch(() => {}); }
     limpaTimers(); limpaEsvai(); Coracao.para(); document.body.classList.remove('sobe'); Part.lento = 1; $('#fantasmas').innerHTML = ''; if (gestoLimpa) { gestoLimpa(); gestoLimpa = null; } A.calar(); videoScrub = null;
     const p = P[st.i]; atmosfera(p); setFundo(p.fundo); A.zona(p.som);
     $('#texto .corpo').innerHTML = ''; $('#gesto').innerHTML = ''; $('#gesto').className = ''; document.body.classList.remove('gesto'); $('#titulo').className = '';
@@ -315,10 +316,10 @@
     return () => { cancelAnimationFrame(raf); removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
   }
   function arrastar(el, { eixo = 'x', ritmo = 0, aoMudar, aoFim }) { // arrastar uma alça; ritmo = velocidade máxima (o sonho não se apressa)
-    let alvo = 0, atual = 0, ativo = false, raf = 0, feito = false, x0 = 0, base = 0;
+    let alvo = 0, atual = 0, ativo = false, raf = 0, feito = false, x0 = 0, base = 0, ult = performance.now();
     const tam = () => (eixo === 'x' ? el.clientWidth : el.clientHeight);
     const anda = () => {
-      const max = ritmo ? ritmo / 60 : 1; atual += clamp(alvo - atual, -max, max);
+      const ag = performance.now(), max = ritmo ? ritmo * Math.min(.05, (ag - ult) / 1000) : 1; ult = ag; atual += clamp(alvo - atual, -max, max);
       el.style.setProperty('--k', atual.toFixed(4)); aoMudar && aoMudar(atual, ativo);
       if (atual >= .985 && !feito) { feito = true; aoFim(); return; }
       raf = requestAnimationFrame(anda);
@@ -420,17 +421,50 @@
         const tempo = t0 ? performance.now() - t0 : 0; risco.style.setProperty('--luz', (k * clamp(tempo / 4000, .15, 1)).toFixed(3));
       }, aoFim: () => { st.d.tEspada = t0 ? Math.round(performance.now() - t0) : 0; A.brilho(); setTimeout(() => risco.classList.add('some'), 2600); done(); } });
     },
-    postura(it, done) { return Postura(done); },
+    postura(it, done) { return MaoNoOmbro(done); },
     coberta(it, done) { // puxar a coberta até o queixo
       const g = $('#gesto'); g.innerHTML = `<div class="g-trilho vertical"><span class="g-alca"></span></div>${legenda(U('coberta'), U('cobertaDica'))}`;
       const pano = document.createElement('div'); pano.id = 'pano'; document.body.appendChild(pano); let somou = false;
       return arrastar($('.g-trilho', g), { eixo: 'y', aoMudar: (k, ativo) => { pano.style.setProperty('--k', k); if (ativo && k > .03) Coracao.comeca(); if (ativo && !somou && k > .03) { somou = true; A.arq('assets/audio/sfx/coberta.mp3', .8, () => A.sopro(1.6, 700, .03, .8)); } },
         aoFim: () => { pano.classList.add('some'); setTimeout(() => pano.remove(), 2200); done(); } });
     },
-    rosto(it, done) { return Rosto(it, done); },
+    rosto(it, done) { return GuardarRosto(it, done); },
   };
 
-  // ---------------------------------------------------------------- minijogo: mão no ombro, nunca na arma
+  // ---------------------------------------------------------------- os dois jogos (jogos3.js). Se as imagens não vierem, entra a versão antiga
+  function comJogo(carrega, novo, antigo) {
+    let limpa = null, saiu = false; const J = window.JOGOS3;
+    if (!J) limpa = antigo(); else Promise.race([J[carrega](), new Promise((ok, no) => setTimeout(no, 9000))]).then(() => { if (!saiu) limpa = novo(J); }, () => { if (!saiu) limpa = antigo(); });
+    return () => { saiu = true; document.body.classList.remove('em-jogo'); limpa && limpa(); };
+  }
+  function MaoNoOmbro(done) {
+    return comJogo('carregaPostura', (J) => {
+      const ov = $('#ov'); ov.className = 'on jogo'; document.body.classList.add('em-jogo'); videosFundo(false); let ts = [];
+      const para = J.postura(ov, { U, som: A, ouve: {
+        aoTocar() { st.d.tocouEspada++; A.sopro(.3, 900, .02, 3); },
+        aoCair() { st.d.quedas = (st.d.quedas || 0) + 1; },
+        aoFim() { // a mão já saiu; ela segura sozinha, o aviso aparece, e a cena se desfaz devagar
+          st.d.correcoes = 4; aviso(U('lembrar'), true);
+          ts = [setTimeout(() => ov.classList.add('sai'), 4200), setTimeout(() => { fecha(); registrar('espada', st.d.tocouEspada ? 'tocou' : 'respeitou'); done(); }, 5500)];
+        } } });
+      const fecha = () => { ts.forEach(clearTimeout); para(); document.body.classList.remove('em-jogo'); ov.className = ''; ov.innerHTML = ''; videosFundo(true); };
+      return fecha;
+    }, () => Postura(done));
+  }
+  function GuardarRosto(it, done) {
+    return comJogo('carregaRosto', (J) => {
+      const ov = $('#ov'), cor0 = P[st.i].cor != null ? P[st.i].cor : .85; ov.className = 'on rosto jogo'; document.body.classList.add('em-jogo'); Nevoa.alvo = .85;
+      return J.rosto(ov, { U, som: A, html: '<p class="ro-nome"></p>', ouve: { aoFim(S) {
+        st.d.rosto = Math.round(S.seg * 10) / 10; st.d.rostoParte = S.parte; cor(0); $('#fantasmas').innerHTML = '';
+        if (RM) Part.lento = 0; else { Part.modo = 'sobe'; Part.dirAlvo = -.7; document.body.classList.add('sobe'); } Nevoa.alvo = 1; // ele sobe
+        A.arq('assets/audio/sfx/sino-longe.mp3', .85, () => A.sino());
+        const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => n.classList.add('on'), 1500);
+        setTimeout(() => { document.body.classList.remove('em-jogo'); done(); fimCapitulo(); }, 5200);
+      } } });
+    }, () => Rosto(it, done));
+  }
+
+  // ---------------------------------------------------------------- a versão antiga da postura, só como reserva
   function videosFundo(on) { $('#fundo').querySelectorAll('video').forEach((v) => { if (!v.loop) return; if (on) v.play().catch(() => {}); else v.pause(); }); }
   function Postura(done) {
     const C = L.postura, ov = $('#ov'); let k = 0, ocupado = false;

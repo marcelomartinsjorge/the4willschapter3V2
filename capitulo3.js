@@ -49,7 +49,19 @@ window.CAP3 = {
    "coberta": "Puxar a coberta",
    "cobertaDica": "Arraste para cima",
    "rosto": "Guardar o rosto",
-   "rostoDica": "Segure para guardá-lo",
+   "rostoDica": "Passe o dedo onde o rosto some.",
+   "rostoDicaPC": "Passe o cursor onde o rosto some.",
+   "j3Puxa": "Segure a tela e puxe no sentido da seta.",
+   "j3PuxaPC": "Segure o botão do mouse e puxe no sentido da seta.",
+   "j3Solta": "Solte.",
+   "j3Luz": "Sozinha, ela faz a lâmina pegar luz.",
+   "j3Arco": "Dentro do arco, ela volta sozinha.",
+   "j3Fora": "Saiu do arco. Segure e puxe.",
+   "j3Vai": "Ajude só quando ela precisar.",
+   "j3Chao": "A ponta foi ao chão. Ela ergue de novo.",
+   "j3Tras": "O peso puxou para trás. Ela endireita de novo.",
+   "j3So": "Agora, sem a mão.",
+   "j3Deixa": "Solte. Ela consegue.",
    "fim": "Fim do Capítulo III",
    "ficou": "O que ficou",
    "presenca": "Presença",
@@ -102,7 +114,19 @@ window.CAP3 = {
    "coberta": "Pull up the blanket",
    "cobertaDica": "Drag upward",
    "rosto": "Hold on to her face",
-   "rostoDica": "Hold to keep it",
+   "rostoDica": "Run your finger where the face fades.",
+   "rostoDicaPC": "Move the cursor where the face fades.",
+   "j3Puxa": "Hold the screen and pull along the arrow.",
+   "j3PuxaPC": "Hold the mouse button and pull along the arrow.",
+   "j3Solta": "Let go.",
+   "j3Luz": "On her own, she makes the blade catch the light.",
+   "j3Arco": "Inside the arc, she comes back on her own.",
+   "j3Fora": "It left the arc. Hold and pull.",
+   "j3Vai": "Help only when she needs it.",
+   "j3Chao": "The tip hit the floor. She lifts it again.",
+   "j3Tras": "The weight pulled her back. She straightens it again.",
+   "j3So": "Now, without the hand.",
+   "j3Deixa": "Let go. She can do it.",
    "fim": "End of Chapter III",
    "ficou": "What remained",
    "presenca": "Presence",
@@ -245,7 +269,7 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Atravesso um jardim, contornando uma estátua alta de mulher com uma balança nas mãos. De novo a sensação de já ter passado por ali: não lembrança, algo mais raso, mas familiar. Depois do jardim, no fim de um corredor, uma porta entreaberta deixa escapar um fio de luz de vela.",
+      "pt": "Atravesso um jardim, contornando uma estátua alta de mulher com uma balança nas mãos. De novo a sensação de já ter passado por aqui: não lembrança, algo mais raso, mas familiar. Depois do jardim, no fim de um corredor, uma porta entreaberta deixa escapar um fio de luz de vela.",
       "en": "I cross a garden, skirting a tall statue of a woman holding a set of scales. Again that sense of having walked this way before — not memory, something thinner, but familiar all the same. At the end of the hall, a door stands ajar, a thread of candlelight slipping through."
      },
      "voz": {
@@ -472,8 +496,8 @@ window.CAP3 = {
       "en": "I set the sword in both her hands. It’s heavier than she expects, and her arms drop an inch before she locks her elbows. I take her left hand off the pommel: one hand on the grip. I correct the right, which grips so hard it shakes."
      },
      "fundo": {
-      "img": "assets/images/maos-empunhadura.jpg",
-      "foco": "35% 55%", "focoR": "57% 55%"
+      "video": "assets/video/espada-laura.mp4",
+      "img": "assets/images/maos-empunhadura.jpg"
      }
     },
     {
@@ -528,8 +552,9 @@ window.CAP3 = {
    "id": "postura",
    "cor": 1,
    "fundo": {
-    "video": "assets/video/espada-laura.mp4",
-    "img": "assets/images/quarto-vela.jpg"
+    "img": "assets/images/quarto-vela.jpg",
+    "foco": "55% 50%",
+    "focoR": "81% 50%"
    },
    "som": "quarto-vela-loop",
    "nevoa": 0.25,
@@ -539,8 +564,8 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Deixo-a movimentar a lâmina devagar, os pés bem plantados, o quadril virado do jeito certo. Corrijo a postura algumas vezes, com a mão no ombro dela, nunca na arma. Ela obedece a cada ajuste sem perguntar o porquê.",
-      "en": "I let her move the blade slowly, feet planted, hips turned just so. I correct her stance a few times, my hand on her shoulder, never on the weapon. She follows every correction without asking why."
+      "pt": "Deixo-a movimentar a lâmina devagar, os pés bem plantados, o quadril virado do jeito certo. Corrijo a postura algumas vezes, com a mão no ombro dela, nunca na arma.",
+      "en": "I let her move the blade slowly, feet planted, hips turned just so. I correct her stance a few times, my hand on her shoulder, never on the weapon."
      }
     },
     {
@@ -643,7 +668,7 @@ window.CAP3 = {
    "itens": [
     {
      "t": {
-      "pt": "Ela já dorme antes que eu termine de falar. Refaço o caminho: o jardim, a estátua da mulher com a balança, o pátio onde o cão agora dorme. Ao sair pelo portão, tento reter o rosto da criança, e já não consigo. Fica só uma palavra, um nome que não me lembro de ter aprendido e que, mesmo assim, soube de cor.",
+      "pt": "Ela já dorme antes que eu termine de falar. Refaço o caminho: o jardim, a estátua da mulher com a balança, o pátio onde o cão agora dorme. Ao sair pelo portão, tento reter o rosto da criança, e já não consigo. Fica só uma palavra, um nome que não me lembro de ter aprendido e que soube de cor.",
       "en": "She's asleep before I finish speaking. I retrace my path — the garden, the statue of the woman with the scales, the courtyard where the dog now sleeps. Stepping through the gate, I try to hold onto the child's face, and already I can't. Only a word remains, a name I don't remember learning and, even so, knew by heart."
      },
      "voz": {
