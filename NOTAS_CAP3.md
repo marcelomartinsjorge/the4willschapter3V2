@@ -99,3 +99,14 @@
 - **Paisagem baixa com gesto:** texto à esquerda, gesto à direita (o texto passou de 71 para 270 px de altura).
 - **Aba escondida / celular bloqueado:** som suspenso e relógio do capítulo parado (caminhada, apagamentos, coração); volta de onde parou.
 - Área de toque de 48 px no idioma, som, voltar e próxima; dicas de PC ("Clique…", "Passe o cursor…"); o vídeo de fundo pausa durante a postura; rótulo do botão de som traduzido.
+
+## v12 · 31/12 · mídias e dublagem (Etapas 1 e 2 do Prompt Mestre de Mídias v2)
+- **Nenhuma frase mudou** (PT e EN iguais à v11).
+- **Quadros:** `"quadro": true` num item começa um quadro novo. Próxima e Voltar andam quadro a quadro (`st.q`). espada 4, segurar 2, dormir 4.
+- **Imagem que muda no meio da fala:** `"fundoEm": { img, em, parte }` (`em` = segundo da voz; `parte` = fração do tempo, para quem lê sem som). jardim → porta aos 16,8 s; espada → espada na cintura aos 12,9 s; dormir → espada voltando à bainha.
+- **Vídeos:** `"uma": true` toca uma vez e para no fim; `"espera": true` só começa com o primeiro passo (portão). Os ciclos (`*-ciclo`) fecham sem salto.
+- **Imagens novas a partir das antigas:** quarto-cadeira-noite, patio-cao-v2, cavaleiro-bainha (sem lâmina e sem risco), espada-na-cintura e espada-no-ar (quadros do vídeo), laura-em-guarda (do jogo), cama-coberta e menina-dormindo-v2 (sem o urso). `postura/quarto-noite` sem os ursos. Os originais continuam na pasta.
+- **Corredor da direita:** o mesmo vídeo, espelhado.
+- **Som:** todas as vozes em −18,7 LUFS; espada mais baixa; coberta e vidro mais altos; passos no pátio (`"pisa": 3`); fundos `*-longo` de 42 a 48 s no quarto, corredor e portão.
+- **"Laura" no fim:** `voz/cav-laura.mp3`, cortado de cav-entre-nos.
+- **Corrigido:** a última frase ficava escondida quando o gesto abria; com o celular deitado, o texto ficava na frente do vidro embaçado e o dedo não limpava; quem volta à porta já a encontra aberta.

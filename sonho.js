@@ -14,7 +14,7 @@
   const tx = (o) => (typeof o === 'string' ? o : o[LANG] || o.pt);
 
   // ---------------------------------------------------------------- estado
-  const novo = () => ({ i: 0, lidas: {}, feitos: {}, d: { passos: 0, corredor: null, tEspada: 0, correcoes: 0, tocouEspada: 0, rosto: 0 }, sessao: uuid() });
+  const novo = () => ({ i: 0, q: 0, lidas: {}, feitos: {}, d: { passos: 0, corredor: null, tEspada: 0, correcoes: 0, tocouEspada: 0, rosto: 0 }, sessao: uuid() });
   const carregar = () => { try { const j = JSON.parse(localStorage.getItem(SAVE)); return j && j.sessao ? j : null; } catch (e) { return null; } };
   let st = carregar() || novo();
   const salvar = () => { try { localStorage.setItem(SAVE, JSON.stringify(st)); } catch (e) {} };
@@ -92,7 +92,7 @@
     },
     sino() { [220, 553, 880, 1210, 1712].forEach((f, k) => this.tom(f, 6 - k * .8, [.08, .05, .035, .02, .012][k], 'sine', 0)); },
     brilho() { [1318, 1760, 2637].forEach((f, k) => this.tom(f, 2.4, .025, 'sine', k * .09)); },
-    passo(k) { const pz = L.passos[k % L.passos.length]; this.trecho('assets/audio/sfx/passo-armadura.mp3', pz[0], pz[1], .75); },
+    passo(k, vol = .75) { const pz = L.passos[k % L.passos.length]; this.trecho('assets/audio/sfx/passo-armadura.mp3', pz[0], pz[1], vol); },
     coro() { // o coro grave do sonho: vozes sem palavra, muito baixas
       const c = this.ctx, out = c.createGain(), lp = c.createBiquadFilter(); out.gain.value = 0; lp.type = 'lowpass'; lp.frequency.value = 900;
       lp.connect(out); out.connect(this.master); out.connect(this.eco); out.gain.setTargetAtTime(.05, c.currentTime + 1, 4);
@@ -169,21 +169,26 @@
 
   // ---------------------------------------------------------------- fundos (imagem ou vídeo, em fusão lenta)
   const h264 = (() => { const v = document.createElement('video'); return !!v.canPlayType('video/mp4; codecs="avc1.42E01E"'); })();
-  let fundoAtual = null, videoScrub = null;
-  function setFundo(f) {
-    if (!f) return; const chave = f.video || f.img; if (fundoAtual === chave) return; fundoAtual = chave;
-    const box = $('#fundo'), ly = document.createElement('div'); ly.className = 'camada' + (f.capa ? ' capa-img' : f.video ? '' : ' respira');
+  let fundoAtual = null, videoScrub = null, depois = null;
+  function setFundo(f, noFim) { // noFim = quem relê já encontra a ação terminada
+    if (!f) return; depois = null; const chave = (f.video || f.img) + (f.espelho ? '|e' : '') + (f.foco || ''); if (fundoAtual === chave) return; fundoAtual = chave;
+    const box = $('#fundo'), ly = document.createElement('div'); ly.className = 'camada' + (f.capa ? ' capa-img' : f.video ? '' : ' respira') + (f.espelho ? ' espelho' : '');
     if (f.video) {
       const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.poster = f.img;
       v.src = h264 ? f.video : f.video.replace(/\.mp4$/, '.webm');
       v.onerror = () => { if (!v.src.endsWith('.webm')) v.src = f.video.replace(/\.mp4$/, '.webm'); };
-      if (f.scrub) { videoScrub = { v, ini: f.scrub[0], fim: f.scrub[1] }; v.addEventListener('loadedmetadata', () => { v.currentTime = f.scrub[0]; }, { once: true }); }
+      if (f.scrub) { videoScrub = { v, ini: f.scrub[0], fim: f.scrub[1] }; v.addEventListener('loadedmetadata', () => { v.currentTime = noFim ? f.scrub[1] : f.scrub[0]; }, { once: true }); }
+      else if (f.uma) { if (noFim) v.addEventListener('loadedmetadata', () => { v.currentTime = Math.max(0, v.duration - .05); }, { once: true }); else if (!f.espera) { v.autoplay = true; v.play().catch(() => {}); } }
       else { v.loop = true; v.autoplay = true; v.play().catch(() => {}); }
       ly.appendChild(v);
     } else { ly.style.backgroundImage = `url("${f.img}")`; }
     ly.style.setProperty('--foco', f.foco || '50% 50%'); if (f.focoR) ly.style.setProperty('--focoR', f.focoR); box.appendChild(ly);
     requestAnimationFrame(() => requestAnimationFrame(() => ly.classList.add('on')));
     [...box.children].slice(0, -1).forEach((o) => { o.classList.remove('on'); setTimeout(() => o.remove(), 2200); });
+  }
+  function trocaNaFrase(it, durMs) { // a imagem muda no segundo em que a voz chega à frase
+    const f = it.fundoEm; if (!f) return; const fala = it.voz && A.on && A.ctx;
+    depois = f; TE.push(Rel.set(() => { if (depois === f) setFundo(f); }, fala ? f.em * 1000 : durMs * (f.parte || .5)));
   }
   const cor = (v) => document.documentElement.style.setProperty('--cor', (+v).toFixed(3));
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,32 +249,38 @@
   }
   const atualizaRola = () => { const t = $('#texto'); t.classList.toggle('rola', t.scrollHeight > t.clientHeight + 3); };
   const medeGesto = () => { document.documentElement.style.setProperty('--gh', ($('#gesto').offsetHeight || 0) + 'px'); setTimeout(atualizaRola, 900); };
-  const gestoOn = () => { $('#gesto').className = 'on'; document.body.classList.add('gesto'); requestAnimationFrame(medeGesto); setTimeout(medeGesto, 300); };
+  const gestoOn = () => { $('#gesto').className = 'on'; document.body.classList.add('gesto'); requestAnimationFrame(medeGesto); setTimeout(medeGesto, 300); [60, 500, 1000].forEach((ms) => setTimeout(() => { const t = $('#texto'); t.scrollTop = t.scrollHeight; }, ms)); };
   const gestoOff = () => { $('#gesto').className = 'feito'; document.body.classList.remove('gesto'); setTimeout(atualizaRola, 1000); };
   addEventListener('resize', () => { medeGesto(); atualizaRola(); });
   const leitura = (it) => clamp(tx(it.t).length * 40, 1600, 5600);
 
   // ---------------------------------------------------------------- páginas
-  let fila = [], gestoLimpa = null, pagPronta = false;
+  // um quadro = uma imagem e um trecho curto; "Próxima" e "Voltar" andam quadro a quadro
+  const quadros = (p) => { const q = [[]]; (p.itens || []).forEach((it) => { if (it.quadro && q[q.length - 1].length) q.push([]); q[q.length - 1].push(it); }); return q; };
+  const qAtual = () => clamp(st.q || 0, 0, quadros(P[st.i]).length - 1);
+  const chaveQ = (p) => p.id + ':' + qAtual();
+  let fila = [], gestoLimpa = null, pagPronta = false, pagVista = null;
   function pronta(v) { pagPronta = v; $('#prox').classList.toggle('on', v && st.i < P.length - 1); }
   function render(dir = 1) {
-    if (window.JOGOS3) { const q = P[st.i].id; if (['segurar', 'entre-nos'].includes(q)) JOGOS3.carregaPostura().catch(() => {}); if (q === 'dormir') JOGOS3.carregaRosto().catch(() => {}); }
-    limpaTimers(); limpaEsvai(); Coracao.para(); document.body.classList.remove('sobe'); Part.lento = 1; $('#fantasmas').innerHTML = ''; if (gestoLimpa) { gestoLimpa(); gestoLimpa = null; } A.calar(); videoScrub = null;
-    const p = P[st.i]; atmosfera(p); setFundo(p.fundo); A.zona(p.som);
+    if (window.JOGOS3) { const q = P[st.i].id; if (['segurar', 'entre-nos', 'postura'].includes(q)) JOGOS3.carregaPostura().catch(() => {}); if (q === 'dormir') JOGOS3.carregaRosto().catch(() => {}); }
+    const mesma = pagVista === st.i && dir !== 0; pagVista = st.i;
+    limpaTimers(); limpaEsvai(); if (!mesma) Coracao.para(); document.body.classList.remove('sobe'); Part.lento = 1; $('#fantasmas').innerHTML = ''; if (gestoLimpa) { gestoLimpa(); gestoLimpa = null; } A.calar(); videoScrub = null;
+    const p = P[st.i], itens = quadros(p)[qAtual()], revisita = !p.limiar && !!(st.lidas[p.id] || st.lidas[chaveQ(p)]); atmosfera(p);
+    const espelha = (f) => (p.id === 'corredores' && f && st.d.corredor === 'dir' ? { ...f, espelho: true } : f);
+    { const f0 = (itens[0] && itens[0].fundo) || p.fundo, ult = revisita && itens.reduce((u, it) => it.fundoEm || it.fundo || u, null); setFundo(revisita ? espelha(ult || f0) : f0, revisita); } A.zona(p.som);
     $('#texto .corpo').innerHTML = ''; $('#gesto').innerHTML = ''; $('#gesto').className = ''; document.body.classList.remove('gesto'); $('#titulo').className = '';
     $('#volt').classList.toggle('on', st.i > 0); pronta(false);
-    document.body.dataset.pag = p.id;
+    document.body.dataset.pag = p.id; document.body.dataset.q = qAtual();
     if (p.limiar) return limiar(p);
-    const revisita = !!st.lidas[p.id];
     if (revisita) { // reler: o texto volta com lacunas; só "Laura" fica inteira
-      (p.itens || []).forEach((it) => { if (it.fundo) setFundo(it.fundo); if (it.t) paragrafo(it, { apaga: dir !== 0, ja: true }); });
+      itens.forEach((it) => { if (it.t) paragrafo(it, { apaga: dir !== 0, ja: true }); });
       if (p.nome) cor(1);
       $('#texto').scrollTop = 0; pronta(true); return;
     }
-    fila = (p.itens || []).slice(); avanca(p);
+    fila = itens.slice(); avanca(p);
   }
   function avanca(p) {
-    if (!fila.length) { st.lidas[p.id] = 1; salvar(); pronta(true); return; }
+    if (!fila.length) { st.lidas[chaveQ(p)] = 1; if (qAtual() === quadros(p).length - 1) st.lidas[p.id] = 1; salvar(); pronta(true); return; }
     const it = fila.shift();
     if (it.fundo) setFundo(it.fundo);
     if (it.gesto) { gestoOn(); gestoLimpa = GESTOS[it.gesto](it, () => { gestoLimpa = null; gestoOff(); st.feitos[it.gesto] = 1; salvar(); later(() => avanca(p), 700); }); return; }
@@ -280,12 +291,14 @@
     let dur = leitura(it);
     if (it.voz && A.on && A.ctx) { A.falar(it.voz.src); dur = Math.max(dur, it.voz.dur * 1000 + 600); }
     if (it.some) agendaEsvai(el, it.voz && A.on && A.ctx ? it.voz.dur * 1000 : dur);
+    trocaNaFrase(it, dur);
+    for (let n = 0; n < (it.pisa || 0); n++) TE.push(Rel.set(() => A.passo(n, .5), 100 + n * 950)); // a armadura que ecoa
     later(() => avanca(p), dur);
   }
   function revelaTudo() { // um toque no texto revela o resto (até o próximo gesto)
     const p = P[st.i]; if (pagPronta || p.limiar || $('#gesto').className === 'on') return;
-    limpaTimers(); $('#texto').classList.add('rapido');
-    while (fila.length && !fila[0].gesto && !fila[0].passos) { const it = fila.shift(); if (it.fundo) setFundo(it.fundo); paragrafo(it); }
+    limpaTimers(); if (depois) setFundo(depois); $('#texto').classList.add('rapido');
+    while (fila.length && !fila[0].gesto && !fila[0].passos) { const it = fila.shift(); if (it.fundo) setFundo(it.fundo); paragrafo(it); if (it.fundoEm) setFundo(it.fundoEm); if (it.coracao === 'dorme') Coracao.dorme(); }
     setTimeout(() => $('#texto').classList.remove('rapido'), 900);
     avanca(p);
   }
@@ -300,8 +313,8 @@
       later(() => el.classList.add('desfaz'), 4200); later(() => { el.remove(); mostraTitulo(); }, 7200);
     } else mostraTitulo();
   }
-  function irProxima() { if (st.i < P.length - 1) { st.i++; salvar(); render(1); } }
-  function voltar() { if (st.i > 0) { st.i--; salvar(); render(-1); } }
+  function irProxima() { if (qAtual() < quadros(P[st.i]).length - 1) st.q = qAtual() + 1; else if (st.i < P.length - 1) { st.i++; st.q = 0; } else return; salvar(); render(1); }
+  function voltar() { if (qAtual() > 0) st.q = qAtual() - 1; else if (st.i > 0) { st.i--; st.q = quadros(P[st.i]).length - 1; } else return; salvar(); render(-1); }
 
   // ---------------------------------------------------------------- os toques
   const legenda = (titulo, dica) => `<p class="g-tit">${titulo}</p><p class="g-dica">${dica}</p>`;
@@ -335,6 +348,7 @@
     return () => { cancelAnimationFrame(raf); removeEventListener('keydown', kd, true); };
   }
 
+  const moveVideo = (k) => { if (!videoScrub) return; const { v, ini, fim } = videoScrub, t = ini + k * (fim - ini); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; };
   const GESTOS = {
     andar(it, done) { // cada passo condensa uma frase; o primeiro passo dá voz ao Cavaleiro
       const tit = it.volta ? U('voltaTit') : U('andar'), dica = it.volta ? U('voltaDica') : U('andarDica');
@@ -345,7 +359,7 @@
       const passoMs = () => Math.max(2600, temVoz() ? it.voz.dur * 1000 / frases.length : 3200);
       const passo = () => {
         if (n >= frases.length) return; A.resume(); Rel.clear(ritmo);
-        if (n === 0) { if (it.voz && A.on) { A.falar(it.voz.src); vozT0 = performance.now(); } if (it.some) agendaEsvai(frases[0].closest('.p'), temVoz() ? it.voz.dur * 1000 : passoMs() * frases.length); }
+        if (n === 0) { const vf = $('#fundo .camada:last-child video'); if (vf && !vf.loop) { vf.playbackRate = .75; vf.play().catch(() => {}); } if (it.voz && A.on) { A.falar(it.voz.src); vozT0 = performance.now(); } if (it.some) agendaEsvai(frases[0].closest('.p'), temVoz() ? it.voz.dur * 1000 : passoMs() * frases.length); }
         const idx = n;
         A.passo(n); frases[n].classList.remove('oculta'); st.d.passos = ++n;
         (it.fantasmas && it.fantasmas[idx] || []).forEach((f) => TE.push(Rel.set(() => fantasma(f.img, f.foco, f.focoR), (f.em || 0) * passoMs())));
@@ -372,7 +386,7 @@
         g.querySelectorAll('.g-arco').forEach((x) => (x.disabled = true)); b.classList.add('escolhido');
         setTimeout(() => g.querySelectorAll('.g-arco').forEach((x) => x.classList.add('escolhido')), 500); // o outro corredor também acende: dão no mesmo lugar
         setTimeout(() => { const par = $('.g-par', g); par && par.classList.add('mesmo'); }, 1100);
-        Nevoa.alvo = 1; setTimeout(() => (Nevoa.alvo = P[st.i].nevoa), 1600); done();
+        Nevoa.alvo = 1; setTimeout(() => (Nevoa.alvo = P[st.i].nevoa), 1600); if (b.dataset.v === 'dir') setFundo({ ...P[st.i].fundo, espelho: true }); done();
       }));
       return null;
     },
@@ -384,13 +398,13 @@
       const g = $('#gesto'); g.innerHTML = `<div class="g-trilho"><span class="g-alca"></span></div>${legenda(U('porta'), U('portaDica'))}`;
       let somou = false;
       return arrastar($('.g-trilho', g), { ritmo: .2, aoMudar: (k, ativo) => {
-        if (videoScrub) { const { v, ini, fim } = videoScrub; const t = ini + k * (fim - ini); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; }
+        moveVideo(k);
         if (ativo && !somou && k > .5) { somou = true; A.arq('assets/audio/sfx/dobradica.mp3', .85, () => A.arq('assets/audio/sfx/porta-rangido.mp3', .8, () => A.sopro(2.4, 160, .035, 5))); }
       }, aoFim: () => { done(); if (P[st.i].auto) later(irProxima, 1600); } });
     },
     vidro(it, done) { // a menina fala para o vidro escuro; o dedo desembaça
       const g = $('#gesto'); g.innerHTML = legenda(U('vidro'), U('vidroDica'));
-      const cv = document.createElement('canvas'); cv.id = 'vidro'; document.body.appendChild(cv);
+      const cv = document.createElement('canvas'); cv.id = 'vidro'; document.body.appendChild(cv); document.body.classList.add('no-vidro'); // o texto nao fica na frente do dedo
       const W = cv.width = Math.ceil(innerWidth / 2), H = cv.height = Math.ceil(innerHeight / 2), cx = cv.getContext('2d');
       const gr = cx.createLinearGradient(0, 0, W, H); gr.addColorStop(0, 'rgba(200,214,232,.78)'); gr.addColorStop(1, 'rgba(160,178,205,.7)');
       cx.fillStyle = gr; cx.fillRect(0, 0, W, H); requestAnimationFrame(() => cv.classList.add('on'));
@@ -404,11 +418,11 @@
       const mede = setInterval(() => { // quanto do vidro já está limpo
         const d = cx.getImageData(0, 0, W, H).data; let vazio = 0, tot = 0;
         for (let i = 3; i < d.length; i += 4 * 97) { tot++; if (d[i] < 40) vazio++; }
-        if (!feito && vazio / tot > .26) { feito = true; st.d.vidro = 1; cv.classList.add('some'); setTimeout(() => cv.remove(), 2500); clearInterval(mede); done(); }
+        if (!feito && vazio / tot > .26) { feito = true; st.d.vidro = 1; cv.classList.add('some'); document.body.classList.remove('no-vidro'); setTimeout(() => cv.remove(), 2500); clearInterval(mede); done(); }
       }, 350);
       const down = (e) => { cv.dataset.ativo = 1; limpa(e); }, move = (e) => { if (cv.dataset.ativo || e.pointerType === 'mouse') limpa(e); }, up = () => { delete cv.dataset.ativo; };
       cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up);
-      return () => { clearInterval(mede); cv.remove(); };
+      return () => { clearInterval(mede); cv.remove(); document.body.classList.remove('no-vidro'); };
     },
     desembainhar(it, done) { // quanto mais devagar, mais claro o risco branco no teto
       const g = $('#gesto'); g.innerHTML = `<div class="g-trilho lamina"><span class="g-alca"></span></div>${legenda(U('espada'), U('espadaDica'))}`;
@@ -416,8 +430,8 @@
       let t0 = 0, somou = false;
       return arrastar($('.g-trilho', g), { aoMudar: (k, ativo) => {
         if (ativo && !t0 && k > .01) t0 = performance.now();
-        if (ativo && !somou && k > .02) { somou = true; A.trecho('assets/audio/sfx/espada-desembainhar.mp3', 0, 3.4, .8); }
-        if (videoScrub) { const { v, ini, fim } = videoScrub; const t = ini + k * (fim - ini); if (Math.abs(v.currentTime - t) > .03) v.currentTime = t; }
+        if (ativo && !somou && k > .02) { somou = true; A.trecho('assets/audio/sfx/espada-desembainhar.mp3', 0, 3.4, .9); }
+        moveVideo(k);
         const tempo = t0 ? performance.now() - t0 : 0; risco.style.setProperty('--luz', (k * clamp(tempo / 4000, .15, 1)).toFixed(3));
       }, aoFim: () => { st.d.tEspada = t0 ? Math.round(performance.now() - t0) : 0; A.brilho(); setTimeout(() => risco.classList.add('some'), 2600); done(); } });
     },
@@ -458,7 +472,7 @@
         st.d.rosto = Math.round(S.seg * 10) / 10; st.d.rostoParte = S.parte; cor(0); $('#fantasmas').innerHTML = '';
         if (RM) Part.lento = 0; else { Part.modo = 'sobe'; Part.dirAlvo = -.7; document.body.classList.add('sobe'); } Nevoa.alvo = 1; // ele sobe
         A.arq('assets/audio/sfx/sino-longe.mp3', .85, () => A.sino());
-        const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => n.classList.add('on'), 1500);
+        const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => { n.classList.add('on'); A.falar('assets/audio/voz/cav-laura.mp3'); }, 1500);
         setTimeout(() => { document.body.classList.remove('em-jogo'); done(); fimCapitulo(); }, 5200);
       } } });
     }, () => Rosto(it, done));
@@ -538,7 +552,7 @@
       $('.ro-dica', ov).classList.add('some'); $('#fantasmas').innerHTML = '';
       if (RM) Part.lento = 0; else { Part.modo = 'sobe'; Part.dirAlvo = -.7; document.body.classList.add('sobe'); } Nevoa.alvo = 1; // ele sobe
       A.arq('assets/audio/sfx/sino-longe.mp3', .85, () => A.sino());
-      const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => n.classList.add('on'), 600);
+      const n = $('.ro-nome', ov); n.textContent = tx(it.fim); setTimeout(() => { n.classList.add('on'); A.falar('assets/audio/voz/cav-laura.mp3'); }, 600);
       setTimeout(() => { done(); fimCapitulo(); }, 4200);
     };
     const on = (e) => { e && e.preventDefault && e.preventDefault(); segura = true; A.resume(); }, off = () => { segura = false; };
@@ -594,7 +608,7 @@
       $('#fim').innerHTML = `<div class="fim-in"><p class="fim-nome">Laura.</p><p class="eyebrow">${U('fim')}</p>${(st.d.correcoes || 0) >= 3 ? `<p class="fim-marca"><span class="cq-ico" aria-hidden="true"></span>${U('marca')}</p>` : ''}
         <div class="fim-bts"><button class="fim-reler">${U('reler')}</button><a class="fim-prox" href="${L.proximo}">${U('prox4')} →</a></div></div>`;
       // a Presença é calculada, gravada e somada à jornada, mas não aparece aqui: o capítulo termina no nome
-      $('#fim .fim-reler').onclick = () => { $('#fim').className = ''; st.i = 0; st.lidas = {}; salvar(); render(1); };
+      $('#fim .fim-reler').onclick = () => { $('#fim').className = ''; st.i = 0; st.q = 0; st.lidas = {}; salvar(); render(1); };
     };
     desenha(null); $('#fim').className = 'on'; $('#ov').classList.add('sai'); setTimeout(() => { $('#ov').className = ''; $('#ov').innerHTML = ''; }, 1400); // o "Laura." do rosto dá lugar ao da tela final
     enviaPontos(p3, ant).then((srv) => { if (srv) desenha(srv); });
@@ -618,7 +632,7 @@
     if (!$('#capa').classList.contains('fora')) return;
     const p = P[st.i]; if (p.limiar) return render(0);
     limpaTimers(); $('#texto .corpo').innerHTML = '';
-    const mostrados = (p.itens || []).filter((it) => it.t && !fila.includes(it)); mostrados.forEach((it) => paragrafo(it, { ja: true }));
+    const mostrados = quadros(p)[qAtual()].filter((it) => it.t && !fila.includes(it)); mostrados.forEach((it) => paragrafo(it, { ja: true }));
     if (pagPronta) pronta(true); else if ($('#gesto').className !== 'on') avanca(p);
   }
   function entrar(recomeca) {
@@ -658,6 +672,6 @@
     });
     document.body.classList.add('na-capa'); setFundo({ img: 'assets/images/hero.webp', capa: true }); Nevoa.alvo = .6;
   }
-  window.__CAP3 = { get st() { return st; }, render, irProxima, A, ir: (id) => { st.i = P.findIndex((p) => p.id === id); render(1); } }; // para testes
+  window.__CAP3 = { get st() { return st; }, render, irProxima, A, get q() { return qAtual(); }, ir: (id) => { st.i = P.findIndex((p) => p.id === id); st.q = 0; render(1); } }; // para testes
   inicia();
 })();

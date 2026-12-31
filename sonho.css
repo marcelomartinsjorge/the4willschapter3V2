@@ -276,3 +276,10 @@ html, body { overscroll-behavior: none; }
 body.em-jogo #topo { z-index: 7; } /* idioma e som continuam à mão durante o jogo */
 @media (orientation: landscape) and (max-height: 500px) { .j3-dica { top: 64px; right: 54%; font-size: 19px; } .j3-dica.baixo { right: 0; bottom: 14px; } }
 body.em-jogo #vela { opacity: 0 !important; }
+
+/* ---------- v12 · quadros ---------- */
+.no-vidro #texto, .no-vidro #gesto { pointer-events: none !important; }
+.camada.espelho video { transform: scaleX(-1); } /* o corredor da direita é o da esquerda, espelhado */
+@media (orientation: portrait) { body[data-pag=dormir][data-q="3"] #texto { top: 24vh; } } /* o rosto dela fica livre */
+@media (orientation: portrait) { body[data-pag=postura] #texto { top: min(62vh, calc(86vh - 215px)); } }
+@media (orientation: landscape) and (max-height: 500px) { body[data-pag=postura] #texto { left: 3vw; right: auto; width: 56vw; margin: 0; } }

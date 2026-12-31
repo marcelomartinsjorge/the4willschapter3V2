@@ -162,10 +162,10 @@ window.CAP3 = {
    "cor": 0.4,
    "limiar": true,
    "fundo": {
-    "img": "assets/images/quarto-cadeira.jpg",
+    "img": "assets/images/quarto-cadeira-noite.jpg",
     "foco": "40% 55%", "focoR": "85% 55%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.55,
    "part": "po",
    "gelo": 0.1,
@@ -175,10 +175,10 @@ window.CAP3 = {
    "id": "caminho",
    "cor": 0.3,
    "fundo": {
-    "video": "assets/video/corredor-caminhada.mp4",
+    "video": "assets/video/corredor-caminhada-ciclo.mp4",
     "img": "assets/images/corredor-noite.jpg"
    },
-   "som": "corredor-noite-loop",
+   "som": "corredor-noite-longo",
    "nevoa": 0.5,
    "part": "po",
    "gelo": 0.55,
@@ -202,10 +202,10 @@ window.CAP3 = {
    "id": "corredores",
    "cor": 0.3,
    "fundo": {
-    "video": "assets/video/corredores.mp4",
+    "video": "assets/video/corredores-ciclo.mp4",
     "img": "assets/images/corredor-noite.jpg"
    },
-   "som": "corredor-noite-loop",
+   "som": "corredor-noite-longo",
    "nevoa": 0.6,
    "part": "po",
    "gelo": 0.55,
@@ -230,13 +230,13 @@ window.CAP3 = {
    "id": "patio",
    "cor": 0.28,
    "fundo": {
-    "img": "assets/images/patio-cao.jpg",
-    "foco": "60% 50%", "focoR": "97% 50%"
+    "img": "assets/images/patio-cao-v2.jpg",
+    "foco": "100% 60%", "focoR": "97% 50%"
    },
    "som": "patio-loop",
-   "nevoa": 0.45,
+   "nevoa": 0.24,
    "part": "neve",
-   "gelo": 0.45,
+   "gelo": 0.35,
    "luz": "azul",
    "itens": [
     {
@@ -247,7 +247,8 @@ window.CAP3 = {
      "voz": {
       "src": "assets/audio/voz/cav-patio.mp3",
       "dur": 15.96
-     }
+     },
+     "pisa": 3
     },
     {
      "gesto": "esperar"
@@ -259,12 +260,12 @@ window.CAP3 = {
    "cor": 0.3,
    "fundo": {
     "img": "assets/images/jardim-ronda.jpg",
-    "foco": "50% 40%"
+    "foco": "50% 3%", "focoR": "50% 40%"
    },
    "som": "jardim-noite-loop",
-   "nevoa": 0.5,
+   "nevoa": 0.3,
    "part": "neve",
-   "gelo": 0.4,
+   "gelo": 0.35,
    "luz": "azul",
    "itens": [
     {
@@ -275,7 +276,8 @@ window.CAP3 = {
      "voz": {
       "src": "assets/audio/narration/line2.mp3",
       "dur": 22.36
-     }
+     },
+     "fundoEm": { "img": "assets/images/porta-entreaberta.jpg", "focoR": "66% 50%", "em": 16.8, "parte": 0.72 }
     }
    ]
   },
@@ -285,13 +287,14 @@ window.CAP3 = {
    "fundo": {
     "video": "assets/video/porta-abrindo.mp4",
     "img": "assets/images/porta-entreaberta.jpg",
+    "focoR": "66% 50%",
     "scrub": [
-     0.4,
+     2.2,
      9.6
     ]
    },
-   "som": "corredor-noite-loop",
-   "nevoa": 0.45,
+   "som": "corredor-noite-longo",
+   "nevoa": 0.2,
    "part": "po",
    "gelo": 0.5,
    "luz": "azul",
@@ -309,7 +312,7 @@ window.CAP3 = {
     "img": "assets/images/menina-janela.jpg",
     "foco": "70% 45%", "focoR": "83% 45%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.3,
    "part": "po",
    "gelo": 0.15,
@@ -351,10 +354,10 @@ window.CAP3 = {
    "id": "espada",
    "cor": 0.6,
    "fundo": {
-    "img": "assets/images/cavaleiro-sombra.jpg",
+    "img": "assets/images/cavaleiro-bainha.jpg",
     "foco": "55% 45%", "focoR": "59% 45%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.28,
    "part": "po",
    "gelo": 0.12,
@@ -378,9 +381,12 @@ window.CAP3 = {
      "voz": {
       "src": "assets/audio/voz/cav-voz.mp3",
       "dur": 18.29
-     }
+     },
+     "fundoEm": { "img": "assets/images/espada-na-cintura.jpg", "foco": "50% 50%", "focoR": "62% 50%", "em": 12.9, "parte": 0.7 }
     },
     {
+     "quadro": true,
+     "fundo": { "img": "assets/images/espada-na-cintura.jpg", "foco": "50% 50%", "focoR": "62% 50%" },
      "t": {
       "pt": "— Porque eu quero ser igual a você.",
       "en": "\"Because I want to be like you.\""
@@ -401,7 +407,8 @@ window.CAP3 = {
      "gesto": "desembainhar",
      "fundo": {
       "video": "assets/video/espada-desembainhando.mp4",
-      "img": "assets/images/cavaleiro-sombra.jpg",
+      "img": "assets/images/espada-na-cintura.jpg",
+      "focoR": "62% 50%",
       "scrub": [
        0,
        5.9
@@ -409,6 +416,8 @@ window.CAP3 = {
      }
     },
     {
+     "quadro": true,
+     "fundo": { "img": "assets/images/espada-no-ar.jpg", "foco": "50% 50%", "focoR": "60% 50%" },
      "t": {
       "pt": "Ela não responde, e não ter uma resposta parece lhe dar vontade de chorar de novo. Desembainho a espada devagar, só para que ela veja, e a lâmina pega a luz da vela e devolve um risco branco no teto.",
       "en": "She doesn't answer, and not having an answer seems to make her want to cry again. I draw the sword slowly, just so she can see it, and the blade catches the candlelight and throws a white line across the ceiling."
@@ -419,6 +428,8 @@ window.CAP3 = {
      }
     },
     {
+     "quadro": true,
+     "fundo": { "img": "assets/images/cavaleiro-sombra.jpg", "foco": "55% 45%", "focoR": "59% 45%" },
      "t": {
       "pt": "— É a espada mais bonita que eu já vi de perto — ela diz.",
       "en": "\"That's the most beautiful sword I've ever seen up close,\" she says."
@@ -458,10 +469,10 @@ window.CAP3 = {
    "id": "segurar",
    "cor": 0.62,
    "fundo": {
-    "img": "assets/images/quarto-vela.jpg",
-    "foco": "55% 50%", "focoR": "81% 50%"
+    "img": "assets/images/espada-no-ar.jpg",
+    "foco": "50% 80%", "focoR": "60% 50%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.28,
    "part": "po",
    "gelo": 0.1,
@@ -491,12 +502,13 @@ window.CAP3 = {
      }
     },
     {
+     "quadro": true,
      "t": {
       "pt": "Ponho a espada nas duas mãos dela. É mais pesada do que ela espera, e os braços descem um dedo antes de ela travar os cotovelos. Tiro a mão esquerda dela do pomo: uma mão só no cabo. Corrijo a direita, que aperta tanto que treme.",
       "en": "I set the sword in both her hands. It’s heavier than she expects, and her arms drop an inch before she locks her elbows. I take her left hand off the pommel: one hand on the grip. I correct the right, which grips so hard it shakes."
      },
      "fundo": {
-      "video": "assets/video/espada-laura.mp4",
+      "video": "assets/video/espada-laura-ciclo.mp4",
       "img": "assets/images/maos-empunhadura.jpg"
      }
     },
@@ -516,7 +528,7 @@ window.CAP3 = {
     "img": "assets/images/maos-empunhadura.jpg",
     "foco": "35% 55%", "focoR": "57% 55%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.22,
    "part": "po",
    "gelo": 0.08,
@@ -552,11 +564,11 @@ window.CAP3 = {
    "id": "postura",
    "cor": 1,
    "fundo": {
-    "img": "assets/images/quarto-vela.jpg",
-    "foco": "55% 50%",
-    "focoR": "81% 50%"
+    "img": "assets/images/laura-em-guarda.jpg",
+    "foco": "15% 50%",
+    "focoR": "72% 50%"
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.25,
    "part": "po",
    "gelo": 0.08,
@@ -577,10 +589,12 @@ window.CAP3 = {
    "id": "dormir",
    "cor": 1,
    "fundo": {
-    "img": "assets/images/quarto-vela.jpg",
-    "foco": "55% 50%", "focoR": "81% 50%"
+    "video": "assets/video/espada-devolve.mp4",
+    "img": "assets/images/maos-empunhadura.jpg",
+    "focoR": "45% 50%",
+    "uma": true
    },
-   "som": "quarto-vela-loop",
+   "som": "quarto-vela-longo",
    "nevoa": 0.3,
    "part": "po",
    "gelo": 0.12,
@@ -590,7 +604,8 @@ window.CAP3 = {
      "t": {
       "pt": "Depois de um tempo, o braço dela vence o entusiasmo, e ela me devolve a espada com as duas mãos, com cuidado. Embainho a espada.",
       "en": "After a while, her arm gives out before her excitement does, and she hands the sword back to me with both hands, carefully. I sheathe it."
-     }
+     },
+     "fundoEm": { "video": "assets/video/espada-embainha.mp4", "img": "assets/images/espada-no-ar.jpg", "focoR": "62% 50%", "uma": true, "parte": 0.75 }
     },
     {
      "t": {
@@ -610,19 +625,25 @@ window.CAP3 = {
      }
     },
     {
+     "quadro": true,
      "t": {
       "pt": "Ela faz que sim, um bocejo interrompendo o gesto no meio. Levanto-a, leve demais, e a deito.",
       "en": "She nods, a yawn breaking the motion in half. I lift her, too light, and lay her down."
      },
      "fundo": {
-      "img": "assets/images/menina-dormindo.jpg",
-      "foco": "70% 55%", "focoR": "81% 55%"
+      "img": "assets/images/cama-coberta.jpg",
+      "foco": "50% 60%", "focoR": "52% 55%"
      }
     },
     {
      "gesto": "coberta"
     },
     {
+     "quadro": true,
+     "fundo": {
+      "img": "assets/images/cama-coberta.jpg",
+      "foco": "50% 60%", "focoR": "52% 55%"
+     },
      "t": {
       "pt": "— Você é amigo do meu pai? — pergunta, a voz já afundando no sono.",
       "en": "\"Are you friends with my father?\" she asks, her voice already sinking into sleep."
@@ -630,6 +651,7 @@ window.CAP3 = {
      "k": "m"
     },
     {
+     "fundo": { "img": "assets/images/cavaleiro-bainha.jpg", "foco": "55% 45%", "focoR": "59% 45%" },
      "t": {
       "pt": "Penso na pergunta mais do que deveria. Não conheço homem nenhum a quem chamar de amigo, nem me lembro de ter tido um pai, e mesmo assim a pergunta não me soa estranha: soa apenas incompleta, como um nome que eu devia saber.",
       "en": "I think about the question longer than I should. I know no man I'd call a friend, and I don't remember having had a father, and still the question doesn't strike me as strange — only incomplete, like a name I ought to know."
@@ -641,6 +663,8 @@ window.CAP3 = {
      "some": { "pt": ["pai"], "en": ["father"] }
     },
     {
+     "quadro": true,
+     "fundo": { "img": "assets/images/menina-dormindo-v2.jpg", "foco": "100% 55%", "focoR": "81% 55%" },
      "t": {
       "pt": "— Sou apenas um cavaleiro. Durma bem, Laura.",
       "en": "\"I'm only a knight. Sleep well, Laura.\""
@@ -657,10 +681,12 @@ window.CAP3 = {
    "id": "portao",
    "cor": 0.3,
    "fundo": {
-    "video": "assets/video/portao-saida.mp4",
-    "img": "assets/images/jardim-ronda.jpg"
+    "video": "assets/video/portao-some.mp4",
+    "img": "assets/images/jardim-ronda.jpg",
+    "uma": true,
+    "espera": true
    },
-   "som": "vento-jardim",
+   "som": "vento-jardim-longo",
    "nevoa": 0.6,
    "part": "neve",
    "gelo": 0.5,
@@ -680,7 +706,7 @@ window.CAP3 = {
      "esperaVoz": true,
      "apagaAtras": true,
      "fantasmas": [
-      [{ "img": "assets/images/menina-dormindo.jpg", "foco": "70% 55%", "focoR": "81% 55%", "em": 0 }],
+      [{ "img": "assets/images/menina-dormindo-v2.jpg", "foco": "70% 55%", "focoR": "81% 55%", "em": 0 }],
       [{ "img": "assets/images/jardim-ronda.jpg", "foco": "50% 40%", "em": 0.05 }, { "img": "assets/images/patio-cao-dormindo.jpg", "foco": "75% 70%", "focoR": "91% 70%", "em": 0.55 }],
       [],
       []
